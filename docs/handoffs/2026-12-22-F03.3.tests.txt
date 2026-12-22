@@ -1,0 +1,166 @@
+F03.3 / 2026-12-22 UTC / protocol 1 / evidence-v1, worker-v1 and responses-v1 fixtures
+SHA-256 of the tests lines in 2026-12-22-F03.3.sha256: 84e1ff6e5874199c1b22894c2f0266e537ab5b63d31b091fc89bffa6998bbb30
+The same source ran on two SDKs. Each build had 0 warnings and 0 errors.
+Windows x64 .NET SDK 11.0.101 / 133 passed, 0 failed / exit 0
+Windows x64 .NET SDK 10.0.405 / 133 passed, 0 failed / exit 0
+
+== Results on Windows with SDK 11.0.101 ==
+PASS Query Store zero keeps scope, native units, sample count and both clocks
+PASS ordinary cached plan keeps a missing counter and partial, stale coverage
+PASS the versioned span points to statement two of the synthetic host batch
+PASS offline fractional estimate has no runtime sample or invented database
+PASS reused local identifiers retain distinct capture identities
+PASS identical Query Store IDs in different databases retain their own identity
+PASS Query Store cannot be written as an unscoped instance metric
+PASS invalid evidence also fails on write
+PASS local operator scope and a large counter survive an actual plan
+PASS instance metric can be scoped without a database, statement or plan
+PASS missing numeric value cannot default to zero
+PASS missing reason is mandatory
+PASS unavailable cannot carry a number
+PASS estimate cannot carry a sample count
+PASS negative sample count
+PASS an estimated plan cannot supply runtime observations
+PASS a missing source cannot default to a valid source
+PASS a missing unit cannot default to a valid unit
+PASS missing schema version
+PASS reversed capture bounds
+PASS unspecified observation time zone
+PASS blank target key
+PASS wrong statement for plan
+PASS wrong plan for node
+PASS operator without scoped plan
+PASS missing reading kind
+PASS null quality
+PASS numeric unit code
+PASS incompatible evidence schema
+PASS database scope without database identity
+PASS a database ID alone cannot make Query Store instance-wide
+PASS Query Store needs database scope even if an instance alias is present
+PASS native Query Store IDs cannot be attached to an unidentified database
+PASS negative node ID
+PASS unversioned span
+PASS overflowing span
+PASS non-UTC capture time
+PASS sub-tick differences cannot collapse a reversed time range
+PASS oversize observation
+PASS observation limit counts UTF-8 bytes
+PASS compiled operator cannot supply actual rows
+PASS unit combinations cannot silently change units
+PASS two sources cannot be cast to one source
+PASS whitespace is not an epoch
+PASS nonzero estimate below decimal precision cannot become a zero
+PASS a measured count cannot be rounded to fit a decimal
+PASS duplicate values cannot overwrite a measured zero
+PASS every worker message fixture round trips
+PASS a batch expands to complete version 1 observations
+PASS an estimated plan cannot supply a measured row
+PASS a row cannot name a node without a plan
+PASS a batch needs a row
+PASS a null row
+PASS an incompatible evidence schema in a batch
+PASS an unknown batch field
+PASS a row that expands past the observation limit
+PASS a numeric stop reason
+PASS a stop without a readable message
+PASS a completion without coverage
+PASS a worker cannot send a host message
+PASS a request without a target
+PASS a database request without a database identity
+PASS a request without a time limit
+PASS a zero time limit
+PASS an unbounded time limit
+PASS a blank request ID
+PASS an overlong request ID
+PASS an unknown request field
+PASS row and byte limits also apply on write
+PASS frames survive split reads and report a clean end
+PASS frame rejected for zero length
+PASS frame rejected for negative length
+PASS frame rejected for oversize length
+PASS frame rejected for truncated length
+PASS frame rejected for truncated payload
+PASS the shipped worker connects and exits when its host closes the pipe
+PASS an incompatible worker is refused with a readable error
+PASS a newer host with extra greeting fields still agrees on version 1
+PASS a request before the greeting is refused
+PASS a second greeting ends the session
+PASS an unreadable message ends the session without echoing it
+PASS an unpaired surrogate ends the session cleanly
+PASS an oversize frame ends the session
+PASS a repeated active request ID ends the session
+PASS pages arrive in order with coverage, warnings and continuation
+PASS a canceled request stops within 250 ms and the worker stays usable
+PASS a cancel is confirmed even when the operation ignores it
+PASS a host cancel is never reported as a time limit
+PASS operations that never stop cannot pile up
+PASS stuck operations cannot delay a time limit on one processor
+PASS a cancel gets through while the host is not reading
+PASS a closed host ends the worker while output is full
+PASS a fault ends the worker while output is full
+PASS unread replies are bounded
+PASS nothing follows a fault
+PASS a time limit applies even when the operation ignores it
+PASS a failing cancel callback cannot disturb other requests
+PASS a blocking cancel callback cannot disturb other requests
+PASS a missing batch cannot be reported as success
+PASS missing rows cannot be reported as success
+PASS a missing result is a failure
+PASS a time limit is reported separately from a cancel
+PASS a stopped operation cannot report success
+PASS a failure hides its message
+PASS invalid evidence is never sent
+PASS rejected evidence cannot be reported as success
+PASS evidence for another target is never sent
+PASS an invalid completion still ends the request
+PASS an unreadable completion still ends the request
+PASS an incompatible request schema is explained
+PASS stray console output cannot corrupt a frame
+PASS requests run side by side up to a limit
+PASS the worker exits with its host even when an operation ignores cancel
+PASS a crash ends the stream without a false completion
+PASS the launch settings leave no named diagnostic endpoint
+PASS the planCache double follows the contract
+PASS every object in the planCache double rejects an unknown field
+PASS every batch in the planCache double needs evidence schema 1
+PASS a worker replays the planCache double unchanged
+PASS the queryStore double follows the contract
+PASS every object in the queryStore double rejects an unknown field
+PASS every batch in the queryStore double needs evidence schema 1
+PASS a worker replays the queryStore double unchanged
+PASS the showplan double follows the contract
+PASS every object in the showplan double rejects an unknown field
+PASS every batch in the showplan double needs evidence schema 1
+PASS a worker replays the showplan double unchanged
+PASS a newer request schema gets a readable refusal and no evidence
+PASS a double does not answer for another target or page
+PASS cached plan bytes count once and lookups stay apart from executions
+PASS Query Store rows give a weighted mean, a separate aborted run and a stated start of data
+PASS Showplan rows keep read, returned, estimated and missing apart
+PASS a newer worker's greeting stays readable
+133 passed, 0 failed
+
+== Faults introduced one at a time in a scratch copy: name: new tests that failed ==
+caught unknown fields skipped: every object in the planCache double rejects an unknown field; every object in the queryStore double rejects an unknown field; every object in the showplan double rejects an unknown field
+caught batch schema unchecked: every batch in the planCache double needs evidence schema 1; every batch in the queryStore double needs evidence schema 1; every batch in the showplan double needs evidence schema 1
+caught request schema unchecked: a newer request schema gets a readable refusal and no evidence
+caught warnings dropped: a worker replays the planCache double unchanged; a worker replays the queryStore double unchanged; a worker replays the showplan double unchanged; a newer request schema gets a readable refusal and no evidence
+caught page token dropped: a worker replays the queryStore double unchanged; a newer request schema gets a readable refusal and no evidence
+caught strict greetings: a newer worker's greeting stays readable
+caught measured on compiled node allowed: cached plan bytes count once and lookups stay apart from executions
+caught replay ignores page and target: a worker replays the queryStore double unchanged; a worker replays the showplan double unchanged; a double does not answer for another target or page
+caught replay sends one batch: a worker replays the planCache double unchanged; a worker replays the queryStore double unchanged; a worker replays the showplan double unchanged; a newer request schema gets a readable refusal and no evidence
+caught plan bytes repeated: cached plan bytes count once and lookups stay apart from executions
+caught lookups equal executions: cached plan bytes count once and lookups stay apart from executions
+caught missing counter becomes zero: cached plan bytes count once and lookups stay apart from executions
+caught gap becomes zero: Query Store rows give a weighted mean, a separate aborted run and a stated start of data
+caught range ends after capture: the queryStore double follows the contract; Query Store rows give a weighted mean, a separate aborted run and a stated start of data
+caught open range ends early: Query Store rows give a weighted mean, a separate aborted run and a stated start of data
+caught lookups given a start time: cached plan bytes count once and lookups stay apart from executions
+caught open hour marked complete: Query Store rows give a weighted mean, a separate aborted run and a stated start of data
+caught page token does not match: the queryStore double follows the contract
+caught warnings missing from partial: the planCache double follows the contract
+caught generation without counters: cached plan bytes count once and lookups stay apart from executions
+caught aborted run counted as regular: Query Store rows give a weighted mean, a separate aborted run and a stated start of data
+caught estimate shown as measured: Showplan rows keep read, returned, estimated and missing apart
+caught missing reads become zero: Showplan rows keep read, returned, estimated and missing apart

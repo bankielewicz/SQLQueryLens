@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "capture": {
+    "target": {
+      "key": "lab-a",
+      "scope": "database",
+      "principalScope": "reader-a",
+      "engineBuild": "synthetic-16",
+      "databaseId": "db-a",
+      "compatibilityLevel": 160
+    },
+    "source": "queryStore",
+    "mode": "manual",
+    "resetEpoch": "store-a-3",
+    "captured": { "startUtc": "2026-12-01T12:01:00Z", "endUtc": "2026-12-01T12:01:01Z" },
+    "localTimeZone": "America/New_York"
+  },
+  "statement": {
+    "key": "s2",
+    "moduleKey": "module-a",
+    "span": { "start": 24, "length": 26, "unit": "utf16CodeUnits" },
+    "textDigest": "sha256:d58683de666a5144a3343e365d7cdb83818ea579e0c11d879eb5504b20472639",
+    "tokenFingerprint": "shape-s",
+    "contextSettingsKey": "context-a",
+    "queryStoreQueryId": 41,
+    "queryStoreContextId": 7
+  },
+  "plan": {
+    "key": "p1", "statementKey": "s2", "kind": "compiled",
+    "queryStorePlanId": 701, "shapeFingerprint": "shape-p"
+  },
+  "metric": {
+    "name": "cpuTime", "unit": "microseconds", "grain": "interval",
+    "observed": { "startUtc": "2026-12-01T11:00:00Z", "endUtc": "2026-12-01T12:00:00Z" },
+    "executionType": "regular",
+    "quality": { "coverage": "complete", "freshness": "current" },
+    "reading": { "kind": "measured", "value": 0, "sampleCount": 5 }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "client": [
+    { "type": "hello", "protocolVersions": [1] },
+    {
+      "type": "request", "schemaVersion": 1, "requestId": "r1", "operation": "synthetic.pages",
+      "target": { "key": "file-a", "scope": "offline", "principalScope": "local" },
+      "timeoutMs": 5000, "pageToken": "page-2"
+    },
+    { "type": "cancel", "requestId": "r1" }
+  ],
+  "worker": [
+    { "type": "welcome", "protocolVersion": 1, "evidenceSchemaVersion": 1, "workerBuild": "1.0.0", "operations": ["synthetic.pages"] },
+    { "type": "refused", "supportedVersions": [1], "message": "This worker supports protocol 1. The host offered 2. Install matching versions." },
+    {
+      "type": "batch", "requestId": "r1",
+      "evidence": {
+        "schemaVersion": 1,
+        "capture": {
+          "target": { "key": "file-a", "scope": "offline", "principalScope": "local" },
+          "source": "showplan", "mode": "import",
+          "captured": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+          "localTimeZone": "UTC"
+        },
+        "statement": { "key": "s1" },
+        "plan": { "key": "p1", "statementKey": "s1", "kind": "actual" },
+        "rows": [
+          {
+            "nodeId": 2,
+            "metric": {
+              "name": "actualRowsRead", "unit": "rows", "grain": "execution",
+              "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+              "quality": { "coverage": "complete", "freshness": "unknown" },
+              "reading": { "kind": "measured", "value": 2400000, "sampleCount": 1 }
+            }
+          },
+          {
+            "nodeId": 2,
+            "metric": {
+              "name": "estimatedRows", "unit": "rows", "grain": "execution",
+              "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+              "quality": { "coverage": "complete", "freshness": "unknown" },
+              "reading": { "kind": "estimated", "value": 7900 }
+            }
+          },
+          {
+            "metric": {
+              "name": "logicalReads", "unit": "pages", "grain": "execution",
+              "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+              "quality": { "coverage": "unknown", "freshness": "unknown" },
+              "reading": { "kind": "unavailable", "reason": "notCaptured" }
+            }
+          }
+        ]
+      }
+    },
+    { "type": "completed", "requestId": "r1", "coverage": "partial", "warnings": ["Logical reads were not captured."], "nextPageToken": "page-3" },
+    { "type": "stopped", "requestId": "r1", "reason": "canceled", "message": "The request was canceled." },
+    { "type": "faulted", "message": "Expected a valid protocol 1 message." }
+  ]
+}

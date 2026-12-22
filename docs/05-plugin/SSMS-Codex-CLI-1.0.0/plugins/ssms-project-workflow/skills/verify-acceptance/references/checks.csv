@@ -1,0 +1,45 @@
+ID,Links,Scope,EvidenceNeeded
+UX-01,"U03, U09",Context-aware launch,Select statement two in a three-statement batch. Only its text is analyzed. No submitted workload appears on the server.
+UX-02,U08,Role presets,Switch from DBA to BI on the same query. Scope stays fixed and a denied capability stays denied.
+UX-03,U04,Connected and offline use,"Deny Query Store access, then disconnect. Cached evidence keeps its timestamp and a new local file still opens."
+UX-04,U22,Investigation navigation,"Drill into row 120 and return. Ordering, filters, selected row and time range are restored."
+UX-05,U38,Accessible interaction,"At 200% display scaling, complete a plan review without a mouse. No action relies on color alone."
+UX-06,"U26, U34",Portable handoff,Reopen offline and compare the same metric values. A recipient sees source gaps and no seeded literals or credentials.
+DBA-01,U10,Live requests and pressure,A queued request shows requested memory and wait time. A running query shows granted memory separately.
+CAC-01,U15,Cache inventory,A procedure with five statements contributes its bytes once. Unattributed entries remain in the total.
+CAC-02,U20,Reuse and memory,Show lookup count separately from execution count. Entries without statement counters still appear.
+BIS-01,U31,Data movement,"A scan reads 2.4 million rows and outputs 8,100. The aggregate emits 100 rows. The three counts retain distinct labels."
+BIS-02,U35,Transformation cost,A many-to-many join is flagged for review with input and output counts. No duplicate removal is recommended without a key check.
+BIS-03,U28,Incremental filters,An estimated plan can suggest a boundary issue. Only captured execution evidence confirms which partitions were touched.
+DEV-01,U05,Language-aware analysis,"A batch containing comments, strings and GO separators maps findings to the correct source span. Syntax errors do not crash analysis."
+DEV-02,U25,Predicate and type rules,A conversion on an indexed column points to the plan warning if present. Unresolved types lower confidence.
+DEV-03,U29,Query shape rules,A scalar UDF confirmed as inlined avoids a generic row-by-row warning. A scan alone does not trigger an error.
+DEV-04,U18,Procedure breakdown,"For a conditional procedure, distinguish estimated branches from observed activity. Unresolved dynamic text has no fabricated cost."
+TST-01,U24,Explicit test boundary,"A write, SELECT INTO, external access or unknown procedure is blocked in the initial runner. Opening a file issues no workload."
+TST-02,U32,Repeatable A/B runs,One warm-up and five measured runs per version produce ten timed results. No shared cache is cleared.
+TST-03,U33,Correctness gate,Two sets with identical distinct rows but different duplicate counts fail. Truncated or unsupported results cannot pass.
+TST-04,U37,Performance report,"A timeout is visible as a failed trial. With only five complete trials, suppress p95 and retain raw values."
+PLN-01,"U11, U16",Plan intake,Open a multi-statement plan. An ordinary cached node has no actual row or spill counts unless they were captured.
+PLN-02,U17,Graph navigation,"Locate an index by name, collapse its sibling and switch to tree mode. The same operator remains selected."
+PLN-03,U21,Operator inspector,A lookup performed repeatedly compares matching execution scopes. Zero estimates and missing counters never cause division errors.
+PLN-04,U30,Performance overlays,Estimated cost percentages are labeled as estimates. Parent elapsed time is never added to child elapsed time as total runtime.
+ADV-01,U19,Evidence-backed findings,A user can open every cited measurement. Missing inputs lower confidence and suppress unsupported savings.
+SEC-01,U01,Connection isolation,Switch databases mid-analysis. Old results cannot populate a new target. A failed certificate check cannot be bypassed silently.
+SEC-02,U12,Default privacy,"Seed unique secrets in XML attributes, comments and dynamic text. None appear in default reports, diagnostics or logs."
+SEC-03,U02,File handling,A malformed or oversized plan fails locally with a reason. A text field starting with a formula marker is inert when opened.
+SEC-04,U14,Local retention,"Another OS user cannot open a private case. Expired cases are removed on startup or scheduled cleanup, including related local caches."
+SEC-05,U07,Operational audit,A canceled benchmark records the outcome without result rows. Disabling telemetry leaves local operation available.
+NFR-01,U13,SSMS responsiveness,"During rapid edits to 2,000 lines, p95 host input delay attributable to the extension is below 100 ms. Stale diagnostics never replace current ones."
+NFR-02,U27,Initial results,"At reference load, p95 ≤2 s. Identifying a timeout or permission gap does not count as useful data."
+NFR-03,U23,Bounded collection,"Over 30 paired minutes, added server CPU stays below one percentage point of capacity. No overlapping polls or eager full-cache XML retrieval."
+NFR-04,U36,Large plans,"On a 5,000-node test plan the first usable tree appears within 3 s at p95. A file above the limit exits with a clear explanation."
+NFR-05,U06,Cancellation and errors,Disconnect during collection. Editing remains available. The UI never claims server termination until confirmed.
+QA-01,"UX-01, UX-03","Limited account, three statements and Query Store off.",Analyze the second statement and open a local plan after disconnect. Missing history stays unavailable.
+QA-02,"CAC-01, CAC-02","Procedure with five statements, one plan and ten executions.",Plan allocation is counted once. Execution counts and cache lookups are separate.
+QA-03,"TST-01, TST-03","Write batch, then two fast queries with different duplicate counts.",Block the write. The comparison fails even if both distinct row sets match.
+QA-04,"SEC-02, SEC-03","Place sensitive strings in plan attributes, comments and paths.",No seeded value in the default report. Files cannot initiate external retrieval.
+REL-01,F06,"Signed build, hash, host matrix, approved credentials and rollback manifest.","Install, upgrade, disable, removal and recovery succeed for the tested package. The candidate identity matches every report."
+REL-02,F07,"Privacy, execution controls and unapproved target tests.","No silent execution, disclosed secret or cross-target evidence. Security reviewer signs the candidate."
+REL-03,F08,"Both SQL versions, reference hardware and retained raw data.",All five NFR targets and all 35 source tests pass on the recorded build. No wrong-result acceptance.
+REL-04,F09,"Three walkthroughs, support limitations and candidate release notes.",Product records participant counts and accepts the scoped pilot. No missing evidence or unresolved release blocker.
+REL-05,"F07, F08, F09","Final decision log covering scope, all gates, exceptions and access list.","Approve only after the other checks and all 35 source tests pass. Otherwise record hold, owner and retest date."

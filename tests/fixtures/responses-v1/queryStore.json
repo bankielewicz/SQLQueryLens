@@ -1,0 +1,198 @@
+[
+  {
+    "request": {
+      "type": "request",
+      "schemaVersion": 1,
+      "requestId": "r1",
+      "operation": "double.queryStore",
+      "target": {
+        "key": "lab-a",
+        "scope": "database",
+        "principalScope": "reader-a",
+        "engineBuild": "synthetic-16",
+        "databaseId": "db-a",
+        "compatibilityLevel": 160
+      },
+      "timeoutMs": 5000
+    },
+    "response": [
+      {
+        "type": "batch",
+        "requestId": "r1",
+        "evidence": {
+          "schemaVersion": 1,
+          "capture": {
+            "target": {
+              "key": "lab-a",
+              "scope": "database",
+              "principalScope": "reader-a",
+              "engineBuild": "synthetic-16",
+              "databaseId": "db-a",
+              "compatibilityLevel": 160
+            },
+            "source": "queryStore",
+            "mode": "manual",
+            "resetEpoch": "store-a-3",
+            "captured": { "startUtc": "2026-12-01T12:30:00Z", "endUtc": "2026-12-01T12:30:01Z" },
+            "localTimeZone": "America/New_York"
+          },
+          "statement": {
+            "key": "s1",
+            "moduleKey": "module-a",
+            "contextSettingsKey": "context-a",
+            "queryStoreQueryId": 41,
+            "queryStoreContextId": 7
+          },
+          "plan": { "key": "p1", "statementKey": "s1", "kind": "compiled", "queryStorePlanId": 701 },
+          "rows": [
+            {
+              "metric": {
+                "name": "meanDuration",
+                "unit": "microseconds",
+                "grain": "interval",
+                "observed": { "startUtc": "2026-12-01T12:00:00Z", "endUtc": "2026-12-01T12:30:00Z" },
+                "executionType": "regular",
+                "quality": { "coverage": "partial", "freshness": "current" },
+                "reading": { "kind": "measured", "value": 100000, "sampleCount": 10 }
+              }
+            },
+            {
+              "metric": {
+                "name": "meanDuration",
+                "unit": "microseconds",
+                "grain": "interval",
+                "observed": { "startUtc": "2026-12-01T12:00:00Z", "endUtc": "2026-12-01T12:30:00Z" },
+                "executionType": "regular",
+                "quality": { "coverage": "partial", "freshness": "current" },
+                "reading": { "kind": "measured", "value": 10000, "sampleCount": 90 }
+              }
+            },
+            {
+              "metric": {
+                "name": "meanDuration",
+                "unit": "microseconds",
+                "grain": "interval",
+                "observed": { "startUtc": "2026-12-01T12:00:00Z", "endUtc": "2026-12-01T12:30:00Z" },
+                "executionType": "aborted",
+                "quality": { "coverage": "partial", "freshness": "current" },
+                "reading": { "kind": "measured", "value": 30000000, "sampleCount": 1 }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "completed",
+        "requestId": "r1",
+        "coverage": "partial",
+        "warnings": ["The hour that started at 12:00 UTC is still open.", "Older data is available."],
+        "nextPageToken": "page-2"
+      }
+    ]
+  },
+  {
+    "request": {
+      "type": "request",
+      "schemaVersion": 1,
+      "requestId": "r2",
+      "operation": "double.queryStore",
+      "target": {
+        "key": "lab-a",
+        "scope": "database",
+        "principalScope": "reader-a",
+        "engineBuild": "synthetic-16",
+        "databaseId": "db-a",
+        "compatibilityLevel": 160
+      },
+      "timeoutMs": 5000,
+      "pageToken": "page-2"
+    },
+    "response": [
+      {
+        "type": "batch",
+        "requestId": "r2",
+        "evidence": {
+          "schemaVersion": 1,
+          "capture": {
+            "target": {
+              "key": "lab-a",
+              "scope": "database",
+              "principalScope": "reader-a",
+              "engineBuild": "synthetic-16",
+              "databaseId": "db-a",
+              "compatibilityLevel": 160
+            },
+            "source": "queryStore",
+            "mode": "manual",
+            "resetEpoch": "store-a-3",
+            "captured": { "startUtc": "2026-12-01T12:30:00Z", "endUtc": "2026-12-01T12:30:01Z" },
+            "localTimeZone": "America/New_York"
+          },
+          "statement": {
+            "key": "s1",
+            "moduleKey": "module-a",
+            "contextSettingsKey": "context-a",
+            "queryStoreQueryId": 41,
+            "queryStoreContextId": 7
+          },
+          "plan": { "key": "p2", "statementKey": "s1", "kind": "compiled", "queryStorePlanId": 702 },
+          "rows": [
+            {
+              "metric": {
+                "name": "meanDuration",
+                "unit": "microseconds",
+                "grain": "interval",
+                "observed": { "startUtc": "2026-12-01T10:00:00Z", "endUtc": "2026-12-01T11:00:00Z" },
+                "executionType": "regular",
+                "quality": { "coverage": "complete", "freshness": "current" },
+                "reading": { "kind": "measured", "value": 8000, "sampleCount": 5 }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "batch",
+        "requestId": "r2",
+        "evidence": {
+          "schemaVersion": 1,
+          "capture": {
+            "target": {
+              "key": "lab-a",
+              "scope": "database",
+              "principalScope": "reader-a",
+              "engineBuild": "synthetic-16",
+              "databaseId": "db-a",
+              "compatibilityLevel": 160
+            },
+            "source": "queryStore",
+            "mode": "manual",
+            "resetEpoch": "store-a-3",
+            "captured": { "startUtc": "2026-12-01T12:30:00Z", "endUtc": "2026-12-01T12:30:01Z" },
+            "localTimeZone": "America/New_York"
+          },
+          "statement": {
+            "key": "s1",
+            "moduleKey": "module-a",
+            "contextSettingsKey": "context-a",
+            "queryStoreQueryId": 41,
+            "queryStoreContextId": 7
+          },
+          "rows": [
+            {
+              "metric": {
+                "name": "meanDuration",
+                "unit": "microseconds",
+                "grain": "interval",
+                "observed": { "startUtc": "2026-12-01T09:00:00Z", "endUtc": "2026-12-01T10:00:00Z" },
+                "quality": { "coverage": "unknown", "freshness": "unknown" },
+                "reading": { "kind": "unavailable", "reason": "noCoverage" }
+              }
+            }
+          ]
+        }
+      },
+      { "type": "completed", "requestId": "r2", "coverage": "partial", "warnings": ["Query Store data starts at 10:00 UTC."] }
+    ]
+  }
+]

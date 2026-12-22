@@ -1,0 +1,55 @@
+F03.1 / 2026-12-12 UTC / evidence-v1
+Candidate manifest SHA-256 7aeeea7361e2f0ff75438c99c60c065ee4fdad333c9f1e8094a0da190fa118db
+The following result lines matched across three runs after normalizing line endings.
+WSL2 .NET SDK 10.0.116 / runtime 10.0.16 / exit 0
+WSL2 .NET SDK 10.0.404 / runtime 10.0.15 / clean source copy / exit 0
+Windows x64 .NET 10.0.16 / same assemblies as SDK 10.0.116 / exit 0
+
+PASS Query Store zero keeps scope, native units, sample count and both clocks
+PASS ordinary cached plan keeps a missing counter and partial, stale coverage
+PASS the versioned span points to statement two of the synthetic host batch
+PASS offline fractional estimate has no runtime sample or invented database
+PASS reused local identifiers retain distinct capture identities
+PASS identical Query Store IDs in different databases retain their own identity
+PASS Query Store cannot be written as an unscoped instance metric
+PASS invalid evidence also fails on write
+PASS local operator scope and a large counter survive an actual plan
+PASS instance metric can be scoped without a database, statement or plan
+PASS missing numeric value cannot default to zero
+PASS missing reason is mandatory
+PASS unavailable cannot carry a number
+PASS estimate cannot carry a sample count
+PASS negative sample count
+PASS an estimated plan cannot supply runtime observations
+PASS a missing source cannot default to a valid source
+PASS a missing unit cannot default to a valid unit
+PASS missing schema version
+PASS reversed capture bounds
+PASS unspecified observation time zone
+PASS blank target key
+PASS wrong statement for plan
+PASS wrong plan for node
+PASS operator without scoped plan
+PASS missing reading kind
+PASS null quality
+PASS numeric unit code
+PASS incompatible evidence schema
+PASS database scope without database identity
+PASS a database ID alone cannot make Query Store instance-wide
+PASS Query Store needs database scope even if an instance alias is present
+PASS native Query Store IDs cannot be attached to an unidentified database
+PASS negative node ID
+PASS unversioned span
+PASS overflowing span
+PASS non-UTC capture time
+PASS sub-tick differences cannot collapse a reversed time range
+PASS oversize observation
+PASS observation limit counts UTF-8 bytes
+PASS compiled operator cannot supply actual rows
+PASS unit combinations cannot silently change units
+PASS two sources cannot be cast to one source
+PASS whitespace is not an epoch
+PASS nonzero estimate below decimal precision cannot become a zero
+PASS a measured count cannot be rounded to fit a decimal
+PASS duplicate values cannot overwrite a measured zero
+47 passed, 0 failed

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "capture": {
+    "target": {
+      "key": "lab-b", "scope": "database", "databaseId": "db-b",
+      "principalScope": "limited-reader"
+    },
+    "source": "planCache",
+    "mode": "manual",
+    "resetEpoch": "cache-b-2",
+    "captured": { "startUtc": "2026-12-01T12:02:00Z", "endUtc": "2026-12-01T12:02:01Z" },
+    "localTimeZone": "UTC"
+  },
+  "statement": { "key": "s2" },
+  "plan": {
+    "key": "p1", "statementKey": "s2", "kind": "compiled",
+    "handle": "synthetic-handle", "compileGeneration": 3
+  },
+  "operator": { "planKey": "p1", "nodeId": 0 },
+  "metric": {
+    "name": "actualRows", "unit": "rows", "grain": "snapshot",
+    "observed": { "startUtc": "2026-12-01T12:02:01Z", "endUtc": "2026-12-01T12:02:01Z" },
+    "quality": { "coverage": "partial", "freshness": "stale" },
+    "reading": { "kind": "unavailable", "reason": "notCaptured" }
+  }
+}

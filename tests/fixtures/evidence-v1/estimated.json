@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "capture": {
+    "target": { "key": "file-a", "scope": "offline", "principalScope": "local" },
+    "source": "showplan",
+    "mode": "import",
+    "captured": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+    "localTimeZone": "UTC"
+  },
+  "statement": { "key": "s2" },
+  "plan": { "key": "p1", "statementKey": "s2", "kind": "estimated" },
+  "operator": { "planKey": "p1", "nodeId": 0 },
+  "metric": {
+    "name": "estimatedRows", "unit": "rows", "grain": "snapshot",
+    "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+    "quality": { "coverage": "unknown", "freshness": "unknown" },
+    "reading": { "kind": "estimated", "value": 12.75 }
+  }
+}

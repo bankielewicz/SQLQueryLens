@@ -1,0 +1,178 @@
+F03.2 / 2026-12-21 UTC / protocol 1 / evidence-v1 and worker-v1 fixtures
+SHA-256 of the src and tests lines in 2026-12-21-F03.2.sha256: 07347c48a547eafdb8321f7dbd4a2b9a136c71344d2bb17200a25383116dd0af
+The same source ran on three SDKs. Each build had 0 warnings and 0 errors.
+Windows x64 .NET SDK 11.0.101 / 115 passed, 0 failed / exit 0
+Windows x64 .NET SDK 10.0.405 / clean source copy / 115 passed, 0 failed
+WSL2 Ubuntu .NET SDK 10.0.116 / clean source copy / 115 passed, 0 failed
+
+== Results on Windows with SDK 11.0.101 ==
+PASS Query Store zero keeps scope, native units, sample count and both clocks
+PASS ordinary cached plan keeps a missing counter and partial, stale coverage
+PASS the versioned span points to statement two of the synthetic host batch
+PASS offline fractional estimate has no runtime sample or invented database
+PASS reused local identifiers retain distinct capture identities
+PASS identical Query Store IDs in different databases retain their own identity
+PASS Query Store cannot be written as an unscoped instance metric
+PASS invalid evidence also fails on write
+PASS local operator scope and a large counter survive an actual plan
+PASS instance metric can be scoped without a database, statement or plan
+PASS missing numeric value cannot default to zero
+PASS missing reason is mandatory
+PASS unavailable cannot carry a number
+PASS estimate cannot carry a sample count
+PASS negative sample count
+PASS an estimated plan cannot supply runtime observations
+PASS a missing source cannot default to a valid source
+PASS a missing unit cannot default to a valid unit
+PASS missing schema version
+PASS reversed capture bounds
+PASS unspecified observation time zone
+PASS blank target key
+PASS wrong statement for plan
+PASS wrong plan for node
+PASS operator without scoped plan
+PASS missing reading kind
+PASS null quality
+PASS numeric unit code
+PASS incompatible evidence schema
+PASS database scope without database identity
+PASS a database ID alone cannot make Query Store instance-wide
+PASS Query Store needs database scope even if an instance alias is present
+PASS native Query Store IDs cannot be attached to an unidentified database
+PASS negative node ID
+PASS unversioned span
+PASS overflowing span
+PASS non-UTC capture time
+PASS sub-tick differences cannot collapse a reversed time range
+PASS oversize observation
+PASS observation limit counts UTF-8 bytes
+PASS compiled operator cannot supply actual rows
+PASS unit combinations cannot silently change units
+PASS two sources cannot be cast to one source
+PASS whitespace is not an epoch
+PASS nonzero estimate below decimal precision cannot become a zero
+PASS a measured count cannot be rounded to fit a decimal
+PASS duplicate values cannot overwrite a measured zero
+PASS every worker message fixture round trips
+PASS a batch expands to complete version 1 observations
+PASS an estimated plan cannot supply a measured row
+PASS a row cannot name a node without a plan
+PASS a batch needs a row
+PASS a null row
+PASS an incompatible evidence schema in a batch
+PASS an unknown batch field
+PASS a row that expands past the observation limit
+PASS a numeric stop reason
+PASS a stop without a readable message
+PASS a completion without coverage
+PASS a worker cannot send a host message
+PASS a request without a target
+PASS a database request without a database identity
+PASS a request without a time limit
+PASS a zero time limit
+PASS an unbounded time limit
+PASS a blank request ID
+PASS an overlong request ID
+PASS an unknown request field
+PASS row and byte limits also apply on write
+PASS frames survive split reads and report a clean end
+PASS frame rejected for zero length
+PASS frame rejected for negative length
+PASS frame rejected for oversize length
+PASS frame rejected for truncated length
+PASS frame rejected for truncated payload
+PASS the shipped worker connects and exits when its host closes the pipe
+PASS an incompatible worker is refused with a readable error
+PASS a newer host with extra greeting fields still agrees on version 1
+PASS a request before the greeting is refused
+PASS a second greeting ends the session
+PASS an unreadable message ends the session without echoing it
+PASS an unpaired surrogate ends the session cleanly
+PASS an oversize frame ends the session
+PASS a repeated active request ID ends the session
+PASS pages arrive in order with coverage, warnings and continuation
+PASS a canceled request stops within 250 ms and the worker stays usable
+PASS a cancel is confirmed even when the operation ignores it
+PASS a host cancel is never reported as a time limit
+PASS operations that never stop cannot pile up
+PASS stuck operations cannot delay a time limit on one processor
+PASS a cancel gets through while the host is not reading
+PASS a closed host ends the worker while output is full
+PASS a fault ends the worker while output is full
+PASS unread replies are bounded
+PASS nothing follows a fault
+PASS a time limit applies even when the operation ignores it
+PASS a failing cancel callback cannot disturb other requests
+PASS a blocking cancel callback cannot disturb other requests
+PASS a missing batch cannot be reported as success
+PASS missing rows cannot be reported as success
+PASS a missing result is a failure
+PASS a time limit is reported separately from a cancel
+PASS a stopped operation cannot report success
+PASS a failure hides its message
+PASS invalid evidence is never sent
+PASS rejected evidence cannot be reported as success
+PASS evidence for another target is never sent
+PASS an invalid completion still ends the request
+PASS an unreadable completion still ends the request
+PASS an incompatible request schema is explained
+PASS stray console output cannot corrupt a frame
+PASS requests run side by side up to a limit
+PASS the worker exits with its host even when an operation ignores cancel
+PASS a crash ends the stream without a false completion
+PASS the launch settings leave no named diagnostic endpoint
+115 passed, 0 failed
+
+== Measurements, same build, with packages published by SDK 10.0.405 ==
+40000 rows in 500-row batches: 502 ms, 10.4 MiB
+The same rows as separate observations: 23.4 MiB
+500-row frame: 132 KiB
+1000-row frame: 263 KiB
+cancel to stopped: median 0.1 ms, maximum 4.3 ms, 100 runs
+start to welcome, framework-dependent build: median 105.4 ms, maximum 116.2 ms, 20 runs
+start to welcome, folder: median 110.2 ms, maximum 199.2 ms, 20 runs
+start to welcome, single: median 116.9 ms, maximum 316.3 ms, 20 runs
+start to welcome, squeezed: median 158.9 ms, maximum 858.4 ms, 20 runs
+start to welcome, r2r: median 111.0 ms, maximum 225.1 ms, 20 runs
+
+== Safeguards broken one at a time in a scratch copy: name | failing tests | first names ==
+caught own thread | 1 | stuck operations cannot delay a time limit on one processor
+caught greeting depth | 1 | a newer host with extra greeting fields still agrees on version 1
+caught running limit | 1 | operations that never stop cannot pile up
+caught cancel on this thread | 2 | a failing cancel callback cannot disturb other requests; a blocking cancel callback cannot disturb other requests
+caught only JSON errors are invalid | 2 | a missing batch cannot be reported as success; missing rows cannot be reported as success
+caught drain before exit | 1 | nothing follows a fault
+caught failure text | 1 | a failure hides its message
+caught row limit | 1 | row and byte limits also apply on write
+caught frame size on write | 1 | row and byte limits also apply on write
+caught time limit bounds | 2 | a zero time limit; an unbounded time limit
+caught any encoding error | 1 | an unreadable completion still ends the request
+caught duplicate active ID | 1 | a repeated active request ID ends the session
+caught running count released | 1 | a host cancel is never reported as a time limit
+caught time limit | 6 | stuck operations cannot delay a time limit on one processor; a time limit applies even when the operation ignores it; a failing cancel c
+caught no batch after end | 1 | a cancel is confirmed even when the operation ignores it
+caught batch queue limit | 2 | a cancel gets through while the host is not reading; a closed host ends the worker while output is full
+caught fault text | 1 | an unreadable message ends the session without echoing it
+caught empty batch | 2 | a batch needs a row; rejected evidence cannot be reported as success
+caught frame size on read | 1 | an oversize frame ends the session
+caught ID length | 1 | an overlong request ID
+caught version check | 1 | an incompatible worker is refused with a readable error
+caught schema reply | 1 | an incompatible request schema is explained
+caught unread limit | 1 | unread replies are bounded
+caught first cause wins | 7 | a host cancel is never reported as a time limit; a failing cancel callback cannot disturb other requests; a missing batch cannot b
+caught nothing after close | 1 | nothing follows a fault
+caught batch slot released | 4 | pages arrive in order with coverage, warnings and continuation; a cancel is confirmed even when the operation ignores it; a tim
+caught stray console | 1 | stray console output cannot corrupt a frame
+caught null row | 1 | a null row
+caught truncated payload | 1 | frame rejected for truncated payload
+caught database identity | 1 | a database request without a database identity
+caught greeting tolerance | 1 | a newer host with extra greeting fields still agrees on version 1
+caught busy limit | 1 | requests run side by side up to a limit
+caught cancel token | 1 | a cancel gets through while the host is not reading
+caught invalid ends request | 5 | a missing batch cannot be reported as success; missing rows cannot be reported as success; invalid evidence is never sent; rej
+caught drain limit | 3 | a closed host ends the worker while output is full; a fault ends the worker while output is full; unread replies are bounded
+caught target match | 1 | evidence for another target is never sent
+caught ID reuse after end | 4 | a canceled request stops within 250 ms and the worker stays usable; a host cancel is never reported as a time limit; operations 
+caught row validation | 5 | an estimated plan cannot supply a measured row; a row cannot name a node without a plan; an incompatible evidence schema in a batch;
+caught request target | 1 | a database request without a database identity
+caught diagnostic endpoint | 1 | the launch settings leave no named diagnostic endpoint

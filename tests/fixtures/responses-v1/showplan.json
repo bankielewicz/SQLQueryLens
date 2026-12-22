@@ -1,0 +1,208 @@
+[
+  {
+    "request": {
+      "type": "request",
+      "schemaVersion": 1,
+      "requestId": "r1",
+      "operation": "double.showplan",
+      "target": { "key": "file-a", "scope": "offline", "principalScope": "local" },
+      "timeoutMs": 5000
+    },
+    "response": [
+      {
+        "type": "batch",
+        "requestId": "r1",
+        "evidence": {
+          "schemaVersion": 1,
+          "capture": {
+            "target": { "key": "file-a", "scope": "offline", "principalScope": "local" },
+            "source": "showplan",
+            "mode": "import",
+            "captured": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+            "localTimeZone": "UTC"
+          },
+          "statement": { "key": "s1" },
+          "plan": { "key": "p1", "statementKey": "s1", "kind": "actual" },
+          "rows": [
+            {
+              "nodeId": 0,
+              "metric": {
+                "name": "actualRows",
+                "unit": "rows",
+                "grain": "execution",
+                "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+                "quality": { "coverage": "complete", "freshness": "unknown" },
+                "reading": { "kind": "measured", "value": 100, "sampleCount": 1 }
+              }
+            },
+            {
+              "nodeId": 0,
+              "metric": {
+                "name": "estimatedRows",
+                "unit": "rows",
+                "grain": "snapshot",
+                "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+                "quality": { "coverage": "complete", "freshness": "unknown" },
+                "reading": { "kind": "estimated", "value": 100 }
+              }
+            },
+            {
+              "nodeId": 1,
+              "metric": {
+                "name": "actualRowsRead",
+                "unit": "rows",
+                "grain": "execution",
+                "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+                "quality": { "coverage": "complete", "freshness": "unknown" },
+                "reading": { "kind": "measured", "value": 2400000, "sampleCount": 1 }
+              }
+            },
+            {
+              "nodeId": 1,
+              "metric": {
+                "name": "actualRows",
+                "unit": "rows",
+                "grain": "execution",
+                "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+                "quality": { "coverage": "complete", "freshness": "unknown" },
+                "reading": { "kind": "measured", "value": 8100, "sampleCount": 1 }
+              }
+            },
+            {
+              "nodeId": 1,
+              "metric": {
+                "name": "estimatedRows",
+                "unit": "rows",
+                "grain": "snapshot",
+                "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+                "quality": { "coverage": "complete", "freshness": "unknown" },
+                "reading": { "kind": "estimated", "value": 7900 }
+              }
+            },
+            {
+              "nodeId": 1,
+              "metric": {
+                "name": "logicalReads",
+                "unit": "pages",
+                "grain": "execution",
+                "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+                "quality": { "coverage": "unknown", "freshness": "unknown" },
+                "reading": { "kind": "unavailable", "reason": "notCaptured" }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "batch",
+        "requestId": "r1",
+        "evidence": {
+          "schemaVersion": 1,
+          "capture": {
+            "target": { "key": "file-a", "scope": "offline", "principalScope": "local" },
+            "source": "showplan",
+            "mode": "import",
+            "captured": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+            "localTimeZone": "UTC"
+          },
+          "statement": { "key": "s2" },
+          "plan": { "key": "p2", "statementKey": "s2", "kind": "actual" },
+          "rows": [
+            {
+              "nodeId": 0,
+              "metric": {
+                "name": "actualRows",
+                "unit": "rows",
+                "grain": "execution",
+                "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+                "quality": { "coverage": "unknown", "freshness": "unknown" },
+                "reading": { "kind": "unavailable", "reason": "notCaptured" }
+              }
+            },
+            {
+              "nodeId": 0,
+              "metric": {
+                "name": "estimatedRows",
+                "unit": "rows",
+                "grain": "snapshot",
+                "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+                "quality": { "coverage": "complete", "freshness": "unknown" },
+                "reading": { "kind": "estimated", "value": 1 }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "completed",
+        "requestId": "r1",
+        "coverage": "partial",
+        "warnings": ["Logical reads were not captured.", "Statement 2 has no runtime counters."]
+      }
+    ]
+  },
+  {
+    "request": {
+      "type": "request",
+      "schemaVersion": 1,
+      "requestId": "r2",
+      "operation": "double.showplan",
+      "target": { "key": "file-b", "scope": "offline", "principalScope": "local" },
+      "timeoutMs": 5000
+    },
+    "response": [
+      {
+        "type": "batch",
+        "requestId": "r2",
+        "evidence": {
+          "schemaVersion": 1,
+          "capture": {
+            "target": { "key": "file-b", "scope": "offline", "principalScope": "local" },
+            "source": "showplan",
+            "mode": "import",
+            "captured": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+            "localTimeZone": "UTC"
+          },
+          "statement": { "key": "s1" },
+          "plan": { "key": "p1", "statementKey": "s1", "kind": "estimated" },
+          "rows": [
+            {
+              "nodeId": 1,
+              "metric": {
+                "name": "estimatedRowsRead",
+                "unit": "rows",
+                "grain": "snapshot",
+                "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+                "quality": { "coverage": "complete", "freshness": "unknown" },
+                "reading": { "kind": "estimated", "value": 2400000 }
+              }
+            },
+            {
+              "nodeId": 1,
+              "metric": {
+                "name": "estimatedRows",
+                "unit": "rows",
+                "grain": "snapshot",
+                "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+                "quality": { "coverage": "complete", "freshness": "unknown" },
+                "reading": { "kind": "estimated", "value": 7900 }
+              }
+            },
+            {
+              "nodeId": 1,
+              "metric": {
+                "name": "actualRows",
+                "unit": "rows",
+                "grain": "execution",
+                "observed": { "startUtc": "2026-12-01T13:00:00Z", "endUtc": "2026-12-01T13:00:00Z" },
+                "quality": { "coverage": "unknown", "freshness": "unknown" },
+                "reading": { "kind": "unavailable", "reason": "notCaptured" }
+              }
+            }
+          ]
+        }
+      },
+      { "type": "completed", "requestId": "r2", "coverage": "complete" }
+    ]
+  }
+]

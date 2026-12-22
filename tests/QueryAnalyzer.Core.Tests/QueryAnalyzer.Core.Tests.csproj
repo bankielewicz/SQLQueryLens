@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/QueryAnalyzer.Core/QueryAnalyzer.Core.csproj" />
+    <ProjectReference Include="../../src/QueryAnalyzer.Worker/QueryAnalyzer.Worker.csproj" />
+    <None Include="../fixtures/evidence-v1/*.json" Link="fixtures/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../fixtures/worker-v1/*.json" Link="fixtures/worker-v1/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../fixtures/responses-v1/*.json" Link="fixtures/responses-v1/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

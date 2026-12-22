@@ -1,0 +1,101 @@
+{
+  "title": "SSMS Query Analyzer • Codex workflow record",
+  "version": "1.0.0",
+  "record_date_utc": "2026-12-12",
+  "origin": "User and assistant collaboration on the SQL Server Management Studio extension. Previous visible response transcribed for reference. This is a private archive, not a platform-attested transcript.",
+  "decisions": [
+    "Research host feasibility in F01.1",
+    "Keep portable contracts in F03.1 separate from the SSMS host",
+    "Retain the existing baseline and an independent workflow plugin",
+    "Use navy and teal with a dark-mode icon per the user selection"
+  ],
+  "release": {
+    "plugin_id": "plugins_6b1c9ef8cc048191920147d74719ebb4",
+    "name": "ssms-project-workflow",
+    "description": "Plan, implement, review, fix, verify and hand off SSMS Query Analyzer work using the project's Phase 1 task IDs.",
+    "version": "1.0.0",
+    "current_release_id": "pluginrel_6b1c9ef96fb48191a30920892bda5954",
+    "scope": "USER",
+    "discoverability": "PRIVATE",
+    "plugin_url": "https://chatgpt.com/plugins/plugins_6b1c9ef8cc048191920147d74719ebb4",
+    "release_id": "pluginrel_6b1c9ef96fb48191a30920892bda5954",
+    "latest_release_id": "pluginrel_6b1c9ef96fb48191a30920892bda5954",
+    "status": "created"
+  },
+  "source_verification": {
+    "skills_matched": 6,
+    "scripts_matched": 2,
+    "csv_matched_after_newline_normalization": 4,
+    "platform_adjustments": "Creator attribution and compatibility overlay added by the service. Package fingerprint covers the original submission.",
+    "helpers": "Read-only planner and evidence-index tests passed using synthetic scenarios. No product test or human approval is implied.",
+    "host_and_installation": "Windows SSMS host and end-user plugin installation not tested."
+  },
+  "artifacts": [
+    {
+      "file": "01-guide/SSMS-Codex-Workflow-Guide.pdf",
+      "origin": "Edited project guide, plugin companion and release identity • 2026-12-12",
+      "bytes": 283737,
+      "sha256": "f755a7a901441efeea30d3ca20425ac035a66e73de8148e86a889fa22b8c385f"
+    },
+    {
+      "file": "01-guide/SSMS-Codex-Workflow-Guide.docx",
+      "origin": "Edited project guide, plugin companion and release identity • 2026-12-12",
+      "bytes": 62862,
+      "sha256": "74a9779340b082c1c77b997ef3c957fdc501638b755de40b71a3612aae487c87"
+    },
+    {
+      "file": "01-guide/SSMS-Codex-Kickoff-Transcript.md",
+      "origin": "Transcription of the previous user-visible assistant reply about beginning this project with Codex. Preserved Markdown includes the original session links. The starter kit is included separately.",
+      "bytes": 17474,
+      "sha256": "226cfb57ccfb45caf3c7a844f9fe2ab443957036981af29e987bff616813ab5e"
+    },
+    {
+      "file": "02-requirements/SSMS-Query-Analyzer-PRD.pdf",
+      "origin": "Product requirements baseline 1.0 • 2026-12-11",
+      "bytes": 1042076,
+      "sha256": "a9e6284de035af42d35cd3a530b0194b5f7ac211d2ac45c3db1fe8179dd918db"
+    },
+    {
+      "file": "02-requirements/SSMS-Query-Analyzer-PRD.docx",
+      "origin": "Product requirements baseline 1.0 • 2026-12-11",
+      "bytes": 749280,
+      "sha256": "4758ec600267c192e556e095c6158304fc9a4e0232b7f4efe0de62bedd0316ce"
+    },
+    {
+      "file": "02-requirements/SSMS-Requirements-Register.xlsx",
+      "origin": "Product requirements baseline 1.0 • 2026-12-11",
+      "bytes": 24951,
+      "sha256": "04ed1da5747cf39f5fee1e354de0f443d449a873c4f316d90af05894ffa95c29"
+    },
+    {
+      "file": "03-phase-1/SSMS-P1-Development-Backlog.xlsx",
+      "origin": "Phase 1 implementation planning baseline • 2026-12-11",
+      "bytes": 116902,
+      "sha256": "7213e24d91243e924c611de4c3a05cebfe22de1ecce7e34c134a3fe62c7893dc"
+    },
+    {
+      "file": "03-phase-1/SSMS-P1-Sprint-Guide.pdf",
+      "origin": "Phase 1 implementation planning baseline • 2026-12-11",
+      "bytes": 93086,
+      "sha256": "bdc35076c1bde643244d818739c0832a9fcd397353cd1fae14ffd1b5c5cb9a6a"
+    },
+    {
+      "file": "03-phase-1/SSMS-P1-Backlog-CSVs.zip",
+      "origin": "Phase 1 implementation planning baseline • 2026-12-11",
+      "bytes": 31343,
+      "sha256": "7a183a39b610a302085b98219a273611ce4a0bd44bd673f26619ca49c909560c"
+    },
+    {
+      "file": "04-starter/SSMS-Codex-Starter.zip",
+      "origin": "Original Codex project starter with AGENTS.md and all 48 work cards • 2026-12-12",
+      "bytes": 790444,
+      "sha256": "087f8d1b1dad88f20f739e161d9e65b4166d2dce3f84574e445ccbffbabec3f3"
+    },
+    {
+      "file": "05-plugin/ssms-project-workflow-1.0.0.zip",
+      "origin": "Original private plugin submission package • 2026-12-12",
+      "bytes": 66412,
+      "sha256": "78e3e609605b8375e09351a50f8786a5f0a70a45ddfba34b2a3c3e7bbad05b2a"
+    }
+  ]
+}

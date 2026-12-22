@@ -1,0 +1,251 @@
+﻿TaskID,ParentItem,Epic,PRD,Sprint,Activity,Role,Task,BaseDays,StartSlot,EndSlot,Predecessors,State
+F01.1,F01,E01,,1,Build,SSMS client,"Confirm VSIX registration, signing requirements and usable command surfaces for the exact SSMS build on a disposable Windows image. Record Microsoft support status as a disclosed limit.",2.0,D1 AM,D2 PM,,To do
+F01.2,F01,E01,,1,Build,SSMS client,"Build the shared host shell with a dockable C# tool window, an explicit selection adapter, a paste fallback and worker lifecycle. Keep product rules out of the shell and avoid undocumented host calls.",2.5,D3 AM,D5 AM,F01.1,To do
+F01.3,F01,E01,,1,Build,SSMS client,"Record the build matrix, restore behavior, connection state before and after use, and fallback for unavailable editor or Object Explorer hooks.",1.5,D5 PM,D6 PM,F01.2,To do
+F01.4,F01,E01,,1,Prepare,QA automation,Capture a clean profile and a standard-user install checklist.,0.5,D1 AM,D1 AM,,To do
+F01.5,F01,E01,,1,Verify,QA automation,"Prove load, dock, reopen and uninstall without disrupting a running editor. Record the go or no-go decision.",1.0,D7 AM,D7 PM,F01.4 F01.3,To do
+F03.1,F03,E01,,1,Build,Analysis engine,"Define target, capture epoch, statement, plan, metric, source quality and missing-value records.",1.5,D1 AM,D2 AM,,To do
+F03.2,F03,E01,,1,Build,Analysis engine,"Implement a minimal worker with version negotiation, per-session local IPC, a cancelable request envelope and result batches that share one capture and plan header.",2.0,D4 AM,D5 PM,F03.1,To do
+F03.3,F03,E01,,1,Build,Analysis engine,"Provide fixed cache, Query Store and Showplan response doubles. Test unknown fields and incompatible versions.",1.5,D7 AM,D8 AM,F03.2,To do
+F03.4,F03,E01,,1,Prepare,QA automation,"Prepare zero, unknown, partial and stale payloads.",0.5,D2 PM,D2 PM,,To do
+F03.5,F03,E01,,1,Verify,QA automation,Validate round trips and rejection of incompatible schema or a different local user.,0.5,D9 AM,D9 AM,F03.4 F03.3,To do
+F04.1,F04,E08,,1,Build,Platform & test,"Pin SDK and parser versions, isolate host dependencies and establish review checks.",1.5,D1 AM,D2 AM,,To do
+F04.2,F04,E08,,1,Build,Platform & test,"Build a Windows pipeline for unit tests, dependency checks, artifact hashes and package staging.",1.5,D2 PM,D3 PM,F04.1,To do
+F04.3,F04,E08,,1,Build,Platform & test,Create a test-signing route and artifact rollback procedure with no production key in the repository.,1.0,D4 AM,D4 PM,F04.2,To do
+F04.4,F04,E08,,1,Prepare,QA automation,Prepare fresh-agent and failed-test fixtures.,0.5,D2 AM,D2 AM,,To do
+F04.5,F04,E08,,1,Verify,QA automation,Verify a failing check stops publication. Rebuild a known revision and inspect its manifest.,0.5,D5 AM,D5 AM,F04.4 F04.3,To do
+U02.1,U02,E02,SEC-03,1,Build,Analysis engine,"Build a byte, depth, node and time budget for local SQL and XML streams. Disable DTDs and external resolution.",1.5,D2 PM,D3 PM,,To do
+U02.2,U02,E02,SEC-03,1,Build,Analysis engine,Return typed limit and syntax errors without payload text. Test truncated input and cancellation.,1.0,D6 AM,D6 PM,U02.1,To do
+U02.3,U02,E02,SEC-03,1,Build,SQL diagnostics,Create shared HTML encoding and CSV formula-neutralization helpers with quoting and Unicode tests.,1.5,D7 AM,D8 AM,U02.2,To do
+U02.4,U02,E02,SEC-03,1,Prepare,QA automation,"Stage malformed plans, deep XML, unusual strings and formula-like cells.",0.5,D1 PM,D1 PM,,To do
+U02.5,U02,E02,SEC-03,1,Verify,QA automation,Check local rejection with no external requests. Render encoded output and open CSV in a spreadsheet reader.,0.5,D8 PM,D8 PM,U02.4 U02.3,To do
+U03.1,U03,E01,UX-01,2,Build,SSMS client,"Register Analyze Selection, Analyze Batch, Open Plan and Paste Plan XML on supported surfaces with tool-window fallbacks.",1.5,D1 AM,D2 AM,F01.5 F03.5 F04.5 U02.5,To do
+U03.2,U03,E01,UX-01,2,Build,SSMS client,"Capture immutable text, version, offsets, encoding and source path alias. Route ambiguous batches to a picker.",1.5,D2 PM,D3 PM,U03.1,To do
+U03.3,U03,E01,UX-01,2,Build,SSMS client,Connect the worker shell to sample responses and test command enablement without a live connection.,1.0,D4 AM,D4 PM,U03.2,To do
+U03.4,U03,E01,UX-01,2,Prepare,QA automation,Build selected-span and saved-file UI fixtures.,0.5,D2 AM,D2 AM,,To do
+U03.5,U03,E01,UX-01,2,Verify,QA automation,Trace launch events and confirm correct offsets and zero execution. Verify paste fallback.,0.5,D5 AM,D5 AM,U03.4 U03.3,To do
+U05.1,U05,E05,DEV-01,2,Build,Analysis engine,Select a ScriptDom dialect from target or explicit offline setting. Preserve file and batch boundaries.,2.0,D1 AM,D2 PM,F03.5 U02.5,To do
+U05.2,U05,E05,DEV-01,2,Build,Analysis engine,"Build offset mappings for selections, comments, strings, GO, modules and Unicode line endings.",2.0,D3 AM,D4 PM,U05.1,To do
+U05.3,U05,E05,DEV-01,2,Build,Analysis engine,"Emit stable diagnostics with rule, location, severity and parse recovery. Test malformed and partial scripts.",2.0,D5 AM,D6 PM,U05.2,To do
+U05.4,U05,E05,DEV-01,2,Prepare,QA automation,Build a golden corpus with line and column expectations.,0.5,D1 AM,D1 AM,,To do
+U05.5,U05,E05,DEV-01,2,Verify,QA automation,Compare every span against the corpus. Confirm one syntax error does not disable subsequent analysis.,1.0,D7 AM,D7 PM,U05.4 U05.3,To do
+F02.1,F02,E08,,2,Build,SQL diagnostics,"Create isolated 2019, 2022 and 2025 databases with deterministic Orders data, statistics and a five-statement procedure.",2.0,D1 AM,D2 PM,,To do
+F02.2,F02,E08,,2,Build,SQL diagnostics,"Provision separate monitoring, denied and restricted benchmark principals. Script Query Store off, read-only and populated fixtures.",2.0,D3 AM,D4 PM,F02.1,To do
+F02.3,F02,E08,,2,Build,SQL diagnostics,"Seed a 10,000-statement cache and 24 hours of history. Capture capacity, round trip and a repeatable restore manifest.",2.0,D5 AM,D6 PM,F02.2,To do
+F02.4,F02,E08,,2,Prepare,QA automation,Define a manifest of expected counts and capability states.,0.5,D1 PM,D1 PM,,To do
+F02.5,F02,E08,,2,Verify,QA automation,"Restore both fixtures twice. Verify stable checksums, build identities and denial behavior.",1.0,D8 AM,D8 PM,F02.4 F02.3,To do
+U01.1,U01,E02,SEC-01,2,Build,Platform & test,"Define an explicit target descriptor, TLS validation policy and permitted authentication flows.",1.0,D1 AM,D1 PM,,To do
+U01.2,U01,E02,SEC-01,2,Build,Platform & test,Implement credential references through the OS store and distinct monitoring and test connection factories.,2.0,D2 AM,D3 PM,U01.1,To do
+U01.3,U01,E02,SEC-01,2,Build,Platform & test,Bind responses to the target and session epoch. Reject stale callbacks and write transport unit tests.,1.0,D4 AM,D4 PM,U01.2,To do
+U01.4,U01,E02,SEC-01,2,Prepare,QA automation,Stage a mistargeted response and an invalid certificate.,0.5,D2 PM,D2 PM,,To do
+U01.5,U01,E02,SEC-01,2,Verify,QA automation,Change database during a read and confirm stale data is rejected. Confirm certificate failures block connection.,0.5,D5 PM,D5 PM,U01.4 U01.3,To do
+U11.1,U11,E04,PLN-01,3,Build,Analysis engine,"Parse Showplan namespaces and stream batches, statements, operators and branches into stable local IDs.",2.0,D1 AM,D2 PM,F03.5 U02.5 U03.5,To do
+U11.2,U11,E04,PLN-01,3,Build,Analysis engine,Extract estimated and runtime properties by node and thread with source provenance and unknown-element handling.,2.0,D3 AM,D4 PM,U11.1,To do
+U11.3,U11,E04,PLN-01,3,Build,Analysis engine,Connect the file and pasted XML routes and a basic statement list. Test mixed actual and estimate-only nodes and missing attributes.,1.5,D6 AM,D7 AM,U11.2,To do
+U11.4,U11,E04,PLN-01,3,Prepare,QA automation,"Prepare estimated, actual, partial and multi-statement files.",0.5,D1 PM,D1 PM,,To do
+U11.5,U11,E04,PLN-01,3,Verify,QA automation,Validate node counts and counter availability from a file and from pasted XML with SSMS disconnected.,1.0,D8 PM,D9 AM,U11.4 U11.3,To do
+U13.1,U13,E01,NFR-01,3,Build,SSMS client,Implement lazy package activation and 400 ms debounce with document-version checks.,1.5,D1 AM,D2 AM,U03.5 U05.5,To do
+U13.2,U13,E01,NFR-01,3,Build,Analysis engine,Move parsing and I/O onto worker queues and define background layout dispatch for the plan graph.,1.0,D5 AM,D5 PM,U13.1,To do
+U13.3,U13,E01,NFR-01,3,Build,SSMS client,Instrument input latency and reject superseded responses. Add an enabled versus disabled comparison harness.,1.5,D6 AM,D7 AM,U13.2,To do
+U13.4,U13,E01,NFR-01,3,Prepare,QA automation,"Prepare a 2,000-line rapid-edit playback with delayed results.",0.5,D1 AM,D1 AM,,To do
+U13.5,U13,E01,NFR-01,3,Verify,QA automation,Measure 100 paired interactions. Verify p95 added delay below 100 ms and zero stale diagnostics. Repeat on the candidate.,1.0,D7 PM,D8 AM,U13.4 U13.3,To do
+U06.1,U06,E01,NFR-05,3,Build,Platform & test,"Propagate a request ID and cancellation token through IPC, parser and SqlClient operations.",1.5,D1 AM,D2 AM,F03.5 U01.5,To do
+U06.2,U06,E01,NFR-05,3,Build,Platform & test,"Handle command cancellation, timeout, isolated connection disposal and late-response suppression.",1.5,D3 PM,D4 PM,U06.1,To do
+U06.3,U06,E01,NFR-05,3,Build,Platform & test,"Surface pending, acknowledged, canceled and unknown completion states. Exercise connection loss with a controllable worker.",1.0,D6 PM,D7 AM,U06.2,To do
+U06.4,U06,E01,NFR-05,3,Prepare,QA automation,Prepare a delayed request and disconnect harness.,0.5,D2 AM,D2 AM,,To do
+U06.5,U06,E01,NFR-05,3,Verify,QA automation,"Time Stop acknowledgment, reject late results and verify pending state survives an unconfirmed server cancellation.",1.0,D9 PM,D10 AM,U06.4 U06.3,To do
+U07.1,U07,E02,SEC-05,3,Build,Platform & test,"Define an allowlist for event types, approved target aliases, identity references, decisions and UTC outcomes.",1.0,D2 PM,D3 AM,F03.5 U01.5,To do
+U07.2,U07,E02,SEC-05,3,Build,Platform & test,"Write a protected local event sink with telemetry off by default and no raw SQL, parameters or result rows.",1.5,D5 AM,D6 AM,U07.1,To do
+U07.3,U07,E02,SEC-05,3,Build,Platform & test,"Test sink failure, cancellation, exception mapping and operation correlation.",0.5,D7 PM,D7 PM,U07.2,To do
+U07.4,U07,E02,SEC-05,3,Prepare,QA automation,Seed an operation containing a unique secret and cancel it.,0.5,D2 PM,D2 PM,,To do
+U07.5,U07,E02,SEC-05,3,Verify,QA automation,"Inspect local logs and egress. Confirm one outcome, no result rows and no optional telemetry.",0.5,D10 PM,D10 PM,U07.4 U07.3,To do
+U17.1,U17,E04,PLN-02,4,Build,Analysis engine,Build cancellable graph layout and a hierarchical index of operators and objects with stable selection keys.,1.5,D1 AM,D2 AM,U11.5 U13.5,To do
+U17.2,U17,E04,PLN-02,4,Build,SSMS client,"Render virtualized graph and equivalent grid with fit, zoom, expand, collapse and branch selection.",2.5,D2 PM,D4 PM,U17.1,To do
+U17.3,U17,E04,PLN-02,4,Build,SSMS client,"Add search, object filters and synchronized navigation. Restore selection after a layout refresh.",2.0,D5 AM,D6 PM,U17.2,To do
+U17.4,U17,E04,PLN-02,4,Prepare,QA automation,Prepare a named index under duplicate sibling branches.,0.5,D1 PM,D1 PM,,To do
+U17.5,U17,E04,PLN-02,4,Verify,QA automation,"Search, collapse, fit and switch views. Verify the same statement and operator remain selected.",1.0,D7 PM,D8 AM,U17.4 U17.3,To do
+U19.1,U19,E05,ADV-01,4,Build,Analysis engine,"Define finding records with rule, scope, observation, hypothesis, confidence, risk, next test and citations.",1.0,D5 AM,D5 PM,F03.5 U05.5 U11.5,To do
+U19.2,U19,E05,ADV-01,4,Build,Analysis engine,Implement unit-aware sorting and evidence completeness checks. Suppress savings when data is missing.,1.5,D6 AM,D7 AM,U19.1,To do
+U19.3,U19,E05,ADV-01,4,Build,SSMS client,Render evidence links and a details view. Test missing or stale references and resource sorting.,1.5,D7 PM,D8 PM,U19.2,To do
+U19.4,U19,E05,ADV-01,4,Prepare,QA automation,Build one complete finding and one missing its key observation.,0.5,D2 AM,D2 AM,,To do
+U19.5,U19,E05,ADV-01,4,Verify,QA automation,Follow every citation and confirm the incomplete finding drops unsupported benefits and confidence.,0.5,D9 AM,D9 AM,U19.4 U19.3,To do
+U24.1,U24,E07,TST-01,4,Build,Platform & test,"Check the approved isolated target registry, read-only grants and distinct test identity at connection and immediately before Run.",2.0,D1 AM,D2 PM,F02.5 U01.5 U05.5 U06.5 U07.5,To do
+U24.2,U24,E07,TST-01,4,Build,Analysis engine,"Allow only a supported single read-only query shape and approved local objects. Reject writes, SELECT INTO, external paths, calls and ambiguous syntax.",2.0,D3 AM,D4 PM,U24.1,To do
+U24.3,U24,E07,TST-01,4,Build,Platform & test,"Require deliberate Run, visible target, timeout, row and byte limits. Deny stale approvals and dispose of failed sessions.",1.5,D5 AM,D6 AM,U24.2,To do
+U24.4,U24,E07,TST-01,4,Prepare,QA automation,"Prepare unknown targets, expired approval, writes and external references.",0.5,D1 AM,D1 AM,,To do
+U24.5,U24,E07,TST-01,4,Verify,QA automation,"Confirm refusals occur before execution, then run one approved bounded SELECT with an audit record.",1.0,D6 PM,D7 AM,U24.4 U24.3,To do
+U21.1,U21,E04,PLN-03,5,Build,Analysis engine,"Normalize per-thread and per-invocation counts. Separate rows read, output, estimates, executions and lookup counts.",1.5,D1 AM,D2 AM,U11.5 U17.5,To do
+U21.2,U21,E04,PLN-03,5,Build,Analysis engine,"Extract join type, key and residual predicates, conversions and object references. Handle zero and missing estimates.",1.0,D2 PM,D3 AM,U21.1,To do
+U21.3,U21,E04,PLN-03,5,Build,SSMS client,"Add a properties panel that shows units, scope and provenance for the selected operator.",1.5,D3 PM,D4 PM,U21.2,To do
+U21.4,U21,E04,PLN-03,5,Prepare,QA automation,"Prepare repeated lookups, parallel branches and a zero estimate.",0.5,D1 AM,D1 AM,,To do
+U21.5,U21,E04,PLN-03,5,Verify,QA automation,Compare values to source XML and confirm that estimates and actuals use matching execution scopes.,0.5,D5 AM,D5 AM,U21.4 U21.3,To do
+U25.1,U25,E05,DEV-02,5,Build,Analysis engine,"Implement syntax checks for functions on filtered keys, type mismatches, conversions and leading wildcards.",1.5,D5 PM,D6 PM,U05.5 U19.5 U21.5,To do
+U25.2,U25,E05,DEV-02,5,Build,SQL diagnostics,"Match index, column type and conversion evidence in the supplied plan to stable statement lines. Treat server metadata as unavailable.",1.0,D7 AM,D7 PM,U25.1,To do
+U25.3,U25,E05,DEV-02,5,Build,Analysis engine,Lower confidence for unresolved types and attach the observed warning when available. Test valid casts and absent metadata.,1.0,D8 AM,D8 PM,U25.2,To do
+U25.4,U25,E05,DEV-02,5,Prepare,QA automation,Prepare indexed and unindexed comparison cases with limited rights.,0.5,D2 AM,D2 AM,,To do
+U25.5,U25,E05,DEV-02,5,Verify,QA automation,"Check exact source spans, evidence links and lower confidence when column definitions are hidden.",0.5,D9 AM,D9 AM,U25.4 U25.3,To do
+U32.1,U32,E07,TST-02,5,Build,Platform & test,"Build an immutable experiment manifest covering versions, data snapshot, settings, parameters, isolation and cache conditions.",1.5,D1 AM,D2 AM,U24.5,To do
+U32.2,U32,E07,TST-02,5,Build,Platform & test,"Schedule warm-ups separately and alternate A/B and B/A. Record timings, cancellation, errors and incomplete pairs.",2.0,D2 PM,D4 AM,U32.1,To do
+U32.3,U32,E07,TST-02,5,Build,SSMS client,"Add a run preview and progress display showing trial order, limits and target. Confirm no cache-clearing command exists.",1.0,D5 AM,D5 PM,F01.5 U32.2,To do
+U32.4,U32,E07,TST-02,5,Prepare,QA automation,Stage two safe versions and a deterministic order oracle.,0.5,D1 PM,D1 PM,,To do
+U32.5,U32,E07,TST-02,5,Verify,QA automation,"Verify two warm-ups plus ten measured trials, alternating order, recorded context and no shared cache flush.",0.5,D6 AM,D6 AM,U32.4 U32.3,To do
+F11.1,F11,E08,,6,Build,Platform & test,"Package one host and worker candidate. Install, upgrade and remove it on the qualified SSMS build.",1.0,D1 AM,D1 PM,F01.5 F04.5 U25.5,To do
+F11.2,F11,E08,,6,Build,SSMS client,"Complete a keyboard-only review in light, dark and high-contrast themes at 100% and 200% scaling. Fix blocking defects.",1.0,D2 AM,D2 PM,F11.1,To do
+F11.3,F11,E08,,6,Prepare,QA automation,"Prepare the DailySales script and plans, an estimate-only plan, a stale selection and an over-limit file with expected results.",0.5,D1 PM,D1 PM,,To do
+F11.4,F11,E08,,6,Verify,QA automation,"Run QA-10 with SSMS disconnected. Confirm no connection, execution or network request and record release or hold.",1.0,D3 AM,D3 PM,F11.3 F11.2,To do
+U33.1,U33,E07,TST-03,6,Build,Analysis engine,"Define typed canonical rows with explicit NULL, precision, scale, column order and unsupported-type states.",1.5,D1 AM,D2 AM,U24.5,To do
+U33.2,U33,E07,TST-03,6,Build,Analysis engine,"Compare bounded multisets exactly, preserving multiplicity. Check row order only under a declared deterministic contract.",2.0,D2 PM,D4 AM,U33.1,To do
+U33.3,U33,E07,TST-03,6,Build,Platform & test,"Integrate pass, mismatch and unverified outcomes into the runner. Block success after truncation, incomplete results or an untested required edge case.",1.0,D4 PM,D5 AM,U33.2,To do
+U33.4,U33,E07,TST-03,6,Prepare,QA automation,"Seed equal distinct sets with unequal counts, NULLs, intentional truncation and a required edge case left untested.",0.5,D2 AM,D2 AM,,To do
+U33.5,U33,E07,TST-03,6,Verify,QA automation,Run QA-03 including the write refusal. Verify duplicate loss fails and neither incomplete data nor an untested required edge case can pass.,0.5,D5 PM,D5 PM,U33.4 U33.3,To do
+U04.1,U04,E01,UX-03,6,Build,SQL diagnostics,"Probe DMV scope, metadata, Query Store state and SHOWPLAN rights per database without altering configuration.",2.0,D1 AM,D2 PM,F02.5 F03.5 U01.5,To do
+U04.2,U04,E01,UX-03,6,Build,SQL diagnostics,"Map denied, empty, partial and disconnected sources to explicit states with capture time and retry guidance.",2.0,D3 AM,D4 PM,U04.1,To do
+U04.3,U04,E01,UX-03,6,Build,SQL diagnostics,Expose a capability view model and local-file route independent of connection state. Reprobe on identity change.,1.5,D5 AM,D6 AM,U04.2,To do
+U04.4,U04,E01,UX-03,6,Prepare,QA automation,"Create a permission matrix for SQL Server 2019, 2022 and 2025.",0.5,D1 AM,D1 AM,,To do
+U04.5,U04,E01,UX-03,6,Verify,QA automation,Revoke one source at a time and disconnect. Check stale timestamps and the local plan route using a plan double.,1.0,D6 PM,D7 AM,U04.4 U04.3,To do
+U37.1,U37,E07,TST-04,7,Build,SQL diagnostics,"Capture per-run CPU, elapsed, reads, writes and available grants or spills. Keep separately profiled runs out of comparison samples.",2.0,D1 AM,D2 PM,U32.5 U33.5,To do
+U37.2,U37,E07,TST-04,7,Build,Platform & test,"Calculate count, mean, median, spread and nearest-rank p95 only at 100 comparable completed observations. Exclude failed runs visibly.",2.5,D3 AM,D5 AM,U37.1,To do
+U37.3,U37,E07,TST-04,7,Build,SSMS client,"Render trial details, failure states, result equivalence and unavailable metrics. Link the report to the experiment manifest.",1.5,D5 PM,D6 PM,F01.5 U37.2,To do
+U37.4,U37,E07,TST-04,7,Prepare,QA automation,"Build deterministic timing vectors, a timeout and a result mismatch.",0.5,D1 AM,D1 AM,,To do
+U37.5,U37,E07,TST-04,7,Verify,QA automation,"Recompute summary values, confirm p95 suppression at five trials and eligibility at 100. Confirm a timeout is visible.",1.0,D7 AM,D7 PM,U37.4 U37.3,To do
+F12.1,F12,E08,,7,Build,Platform & test,"Package the candidate. Verify upgrade from the MVP, target isolation, test identity and audit records on the lab.",1.0,D8 AM,D8 PM,F11.4 U37.5,To do
+F12.2,F12,E08,,7,Build,SQL diagnostics,Run the DailySales rewrite end to end on each supported engine. Retain the experiment manifest and raw trials.,1.0,D9 AM,D9 PM,F12.1,To do
+F12.3,F12,E08,,7,Prepare,QA automation,"Prepare a correct faster rewrite, a faster wrong rewrite and a pair with too few completed trials.",0.5,D1 PM,D1 PM,,To do
+F12.4,F12,E08,,7,Verify,QA automation,Run QA-03 and QA-11. Confirm that only the correct faster rewrite passes and record release or hold.,1.0,D10 AM,D10 PM,F12.3 F12.2,To do
+U08.1,U08,E01,UX-02,7,Build,SSMS client,"Define DBA, BI and developer defaults for visible columns, landing view and resource ordering.",1.0,D1 AM,D1 PM,F01.5 F03.5 U01.5,To do
+U08.2,U08,E01,UX-02,7,Build,SSMS client,"Persist the last role per user profile. Keep target, query, plan and pinned comparison outside display preferences.",1.0,D2 AM,D2 PM,U08.1,To do
+U08.3,U08,E01,UX-02,7,Build,SSMS client,Enforce capability checks after every switch and test logical focus restoration with sample data.,1.0,D4 PM,D5 AM,U08.2,To do
+U08.4,U08,E01,UX-02,7,Prepare,QA automation,Prepare a pinned investigation and denied capability.,0.5,D4 AM,D4 AM,,To do
+U08.5,U08,E01,UX-02,7,Verify,QA automation,"Switch roles, reopen the profile and check that evidence, denial and current target remain intact.",0.5,D5 PM,D5 PM,U08.4 U08.3,To do
+U09.1,U09,E01,UX-01,7,Build,SQL diagnostics,"Resolve object identity, definition, scope and version with parameterized metadata reads.",1.5,D3 AM,D4 AM,U03.5 U04.5 U05.5 U06.5,To do
+U09.2,U09,E01,UX-01,7,Build,SQL diagnostics,"Add module, database and instance launch routes and limited-rights fallbacks. Test a renamed or encrypted procedure.",1.5,D4 PM,D5 PM,U09.1,To do
+U09.3,U09,E01,UX-01,7,Build,SSMS client,Hook qualified Explorer actions or a scoped object picker into the existing selection router.,1.0,D7 AM,D7 PM,U09.2,To do
+U09.4,U09,E01,UX-01,7,Prepare,QA automation,Prepare an encrypted module and cross-database namesakes.,0.5,D3 PM,D3 PM,,To do
+U09.5,U09,E01,UX-01,7,Verify,QA automation,"Check all commands, including selection and file, against server traces. Run QA-01 with the limited account and disconnected source.",0.5,D9 AM,D9 AM,U09.4 U09.3,To do
+U12.1,U12,E02,SEC-02,7,Build,Platform & test,"Define an export projection of allowed metrics, masked aliases and typed placeholders. Exclude raw SQL and XML.",1.5,D1 AM,D2 AM,U02.5 U05.5 U07.5,To do
+U12.2,U12,E02,SEC-02,7,Build,Platform & test,"Sanitize parameters, comments, dynamic text, object names, paths and exceptions. Fail closed on unknown payloads.",1.5,D5 PM,D6 PM,U12.1,To do
+U12.3,U12,E02,SEC-02,7,Build,Platform & test,"Test unique leak markers across reports, diagnostic logs and nested metadata. Expose a preview model.",1.0,D7 AM,D7 PM,U12.2,To do
+U12.4,U12,E02,SEC-02,7,Prepare,QA automation,Seed distinct markers for each sensitive field class.,0.5,D3 AM,D3 AM,,To do
+U12.5,U12,E02,SEC-02,7,Verify,QA automation,"Scan projected output, audit records and diagnostics for markers. Repeat against final exports in QA-04.",0.5,D8 PM,D8 PM,U12.4 U12.3,To do
+U31.1,U31,E06,BIS-01,7,Build,Analysis engine,"Derive separate read, intermediate, output and final row metrics with operator and statement provenance.",1.0,D1 AM,D1 PM,U19.5 U21.5,To do
+U31.2,U31,E06,BIS-01,7,Build,Analysis engine,Bind operator edges and final output to the BI view. Show logical reads only at the measured scope.,1.5,D2 AM,D3 AM,U31.1,To do
+U31.3,U31,E06,BIS-01,7,Build,SSMS client,Add a compact row-flow list and unknown-state labels. Link each count to supporting evidence.,1.0,D3 PM,D4 AM,U31.2,To do
+U31.4,U31,E06,BIS-01,7,Prepare,QA automation,"Prepare the DailySales scan, aggregation and estimated-only counterpart.",0.5,D2 PM,D2 PM,,To do
+U31.5,U31,E06,BIS-01,7,Verify,QA automation,"Check 2.4 million read, 8,100 emitted and 100 final groups. Estimated input must not show actuals.",0.5,D4 PM,D4 PM,U31.4 U31.3,To do
+U39.1,U39,E05,DEV-02,7,Build,SQL diagnostics,Read permitted column types and index definitions with parameterized metadata queries on the scoped target.,1.0,D6 AM,D6 PM,U04.5 U25.5,To do
+U39.2,U39,E05,DEV-02,7,Build,Analysis engine,Adjust finding confidence from resolved types and cite live metadata separately from plan evidence.,0.5,D7 AM,D7 AM,U39.1,To do
+U39.3,U39,E05,DEV-02,7,Prepare,QA automation,"Prepare visible, denied and changed column definitions for the same predicate.",0.5,D2 AM,D2 AM,,To do
+U39.4,U39,E05,DEV-02,7,Verify,QA automation,"Confirm confidence changes, cited sources and unchanged plan findings when metadata is denied.",0.5,D8 AM,D8 AM,U39.3 U39.2,To do
+U10.1,U10,E03,DBA-01,8,Build,SQL diagnostics,"Read scoped requests, sessions, waits, CPU, I/O, elapsed time, DOP and available workers with bounded top-N queries.",2.0,D1 AM,D2 PM,F02.5 U04.5 U06.5 U07.5,To do
+U10.2,U10,E03,DBA-01,8,Build,SQL diagnostics,Join pending and active grants at request grain. Avoid multiplying counters by parallel worker count.,2.0,D4 PM,D6 AM,U10.1,To do
+U10.3,U10,E03,DBA-01,8,Build,SSMS client,"Render the live grid with explicit units, snapshot time, partial scope, manual refresh and a Stop action.",1.0,D6 PM,D7 AM,U10.2,To do
+U10.4,U10,E03,DBA-01,8,Prepare,QA automation,Seed paired waiting and running requests plus parallel worker records.,0.5,D1 PM,D1 PM,,To do
+U10.5,U10,E03,DBA-01,8,Verify,QA automation,Reconcile visible metrics to a simultaneous reference capture. Verify requested and granted memory stay distinct.,1.0,D8 PM,D9 AM,U10.4 U10.3,To do
+U14.1,U14,E02,SEC-04,8,Build,Platform & test,Define a versioned case envelope with memory-only default and explicit save consent.,1.0,D2 PM,D3 AM,F03.5 U01.5 U07.5,To do
+U14.2,U14,E02,SEC-04,8,Build,Platform & test,"Protect case data and keys with user-bound encryption, restricted directories and atomic writes.",1.5,D5 AM,D6 AM,U14.1,To do
+U14.3,U14,E02,SEC-04,8,Build,Platform & test,"Implement 30-day expiry, policy exceptions, manual deletion and startup removal of associated cached files.",1.0,D7 PM,D8 AM,U14.2,To do
+U14.4,U14,E02,SEC-04,8,Prepare,QA automation,"Prepare two OS users, a test clock and expired cases.",0.5,D3 PM,D3 PM,,To do
+U14.5,U14,E02,SEC-04,8,Verify,QA automation,"Verify cross-user refusal, expiry, immediate deletion and recovery from interrupted writes.",0.5,D10 PM,D10 PM,U14.4 U14.3,To do
+F05.1,F05,E03,,8,Build,SQL diagnostics,"Read scoped query, context, plan, runtime and interval metadata with source time zone and capture status.",1.5,D3 AM,D4 AM,F02.5 U04.5 U06.5 U07.5,To do
+F05.2,F05,E03,,8,Build,SQL diagnostics,"Group duplicate runtime rows by interval, plan and outcome. Compute weighted means in native units before display rounding.",1.5,D6 PM,D7 PM,F05.1,To do
+F05.3,F05,E03,,8,Build,SQL diagnostics,"Add pagination, cancellation and missing-interval tests. Keep the current incomplete interval explicitly labeled.",1.0,D8 AM,D8 PM,F05.2,To do
+F05.4,F05,E03,,8,Prepare,QA automation,"Prepare unequal interval counts, duplicate rows and read-only capture.",0.5,D2 AM,D2 AM,,To do
+F05.5,F05,E03,,8,Verify,QA automation,"Check the 19 ms example, failures, gaps and disabled state. Do not infer individual percentiles.",1.0,D9 PM,D10 AM,F05.4 F05.3,To do
+U16.1,U16,E04,PLN-01,8,Build,Platform & test,Implement lazy retrieval by scoped handle or Query Store plan ID with a fresh permission check.,1.5,D1 AM,D2 AM,U04.5 U06.5 U07.5 U11.5,To do
+U16.2,U16,E04,PLN-01,8,Build,Platform & test,Request estimated XML only on an isolated connection and explicit command. Prevent execution and dispose of session state.,1.5,D3 PM,D4 PM,U16.1,To do
+U16.3,U16,E04,PLN-01,8,Build,Platform & test,"Pipe results through the bounded reader. Surface encrypted, evicted, denied or unsupported plans without losing the prior case.",1.0,D6 PM,D7 AM,U16.2,To do
+U16.4,U16,E04,PLN-01,8,Prepare,QA automation,"Prepare cached, historical, estimated and missing-plan fixtures.",0.5,D1 AM,D1 AM,,To do
+U16.5,U16,E04,PLN-01,8,Verify,QA automation,"Verify no XML on initial listing, zero submitted workload on estimate, and no invented actuals across the four intake paths.",1.0,D7 PM,D8 AM,U16.4 U16.3,To do
+U18.1,U18,E05,DEV-04,8,Build,Analysis engine,"Extract statements, branches, nested calls, loops and dynamic execution boundaries from procedure syntax.",1.0,D1 AM,D1 PM,U05.5 U09.5 U11.5,To do
+U18.2,U18,E05,DEV-04,8,Build,Analysis engine,Match versioned statement offsets to available measurements. Leave ambiguous dynamic calls unresolved.,1.5,D2 AM,D3 AM,U18.1,To do
+U18.3,U18,E05,DEV-04,8,Build,Analysis engine,Present a statement-level cost list with source badges. Cover unreachable branches and missing module definitions.,1.0,D3 PM,D4 AM,U18.2,To do
+U18.4,U18,E05,DEV-04,8,Prepare,QA automation,Prepare a conditional procedure with nested calls and dynamic SQL.,0.5,D3 AM,D3 AM,,To do
+U18.5,U18,E05,DEV-04,8,Verify,QA automation,Verify only observed statements receive measured values and estimates remain separately labeled.,0.5,D4 PM,D4 PM,U18.4 U18.3,To do
+U30.1,U30,E04,PLN-04,8,Build,SSMS client,"Add labeled legends for estimated cost, actual reads, estimate error, grants, memory and spills.",1.5,D1 AM,D2 AM,U17.5 U21.5,To do
+U30.2,U30,E04,PLN-04,8,Build,SSMS client,Display worker distribution and skew with accessible text. Distinguish plan-level grants from operator counters.,1.5,D2 PM,D3 PM,U30.1,To do
+U30.3,U30,E04,PLN-04,8,Build,SSMS client,"Test unavailable metrics, nested elapsed time and estimate-only input. Preserve selection on metric changes.",1.0,D4 AM,D4 PM,U30.2,To do
+U30.4,U30,E04,PLN-04,8,Prepare,QA automation,"Seed skewed workers, a spill, a missing counter and overlapping times.",0.5,D2 PM,D2 PM,,To do
+U30.5,U30,E04,PLN-04,8,Verify,QA automation,Inspect the numeric legend and verify parent and child elapsed times are never summed.,0.5,D5 AM,D5 AM,U30.4 U30.3,To do
+U15.1,U15,E03,CAC-01,9,Build,SQL diagnostics,"Collect entry-level cache data by handle, type, size, object class and resolvable database without bulk XML.",1.5,D1 AM,D2 AM,F02.5 U04.5 U06.5 U10.5,To do
+U15.2,U15,E03,CAC-01,9,Build,SQL diagnostics,"Keep stubs, prepared plans, ad hoc plans, procedures and unknown database entries distinct in rollups.",1.5,D5 AM,D6 AM,U15.1,To do
+U15.3,U15,E03,CAC-01,9,Build,SSMS client,Build totals and drill-down rows over a stable snapshot. Show incomplete scope and refresh time.,1.5,D6 PM,D7 PM,U15.2,To do
+U15.4,U15,E03,CAC-01,9,Prepare,QA automation,"Capture a five-statement procedure, stubs and unattributed entries.",0.5,D3 AM,D3 AM,,To do
+U15.5,U15,E03,CAC-01,9,Verify,QA automation,Reconcile displayed bytes against the same snapshot and assert one allocation per entry.,0.5,D8 AM,D8 AM,U15.4 U15.3,To do
+U26.1,U26,E01,UX-06,9,Build,SSMS client,Bind Save and Open to the protected case store with a versioned manifest and explicit scope preview.,1.0,D1 AM,D1 PM,U08.5 U12.5 U14.5 U19.5,To do
+U26.2,U26,E01,UX-06,9,Build,SSMS client,"Restore values, evidence references, decisions and next tests offline. Surface wrong-user, expiry and version errors.",1.5,D2 AM,D3 AM,U26.1,To do
+U26.3,U26,E01,UX-06,9,Prepare,QA automation,Prepare an investigation with timed metrics and unavailable fields.,0.5,D2 PM,D2 PM,,To do
+U26.4,U26,E01,UX-06,9,Verify,QA automation,"Close and reopen on a disconnected profile. Compare values and provenance, then test an unsupported schema.",0.5,D3 PM,D3 PM,U26.3 U26.2,To do
+U28.1,U28,E06,BIS-03,9,Build,SQL diagnostics,"Identify lower and upper bounds, parameter and column conversions and partition keys where metadata permits.",1.0,D4 AM,D4 PM,U05.5 U19.5 U21.5 U25.5,To do
+U28.2,U28,E06,BIS-03,9,Build,SQL diagnostics,Extract captured partitions separately from inferred pruning opportunities. Detect uncovered date boundaries.,1.5,D6 PM,D7 PM,U28.1,To do
+U28.3,U28,E06,BIS-03,9,Build,SQL diagnostics,"Add examples for one-day windows, full scans, estimated plans and missing runtime partition lists.",0.5,D8 AM,D8 AM,U28.2,To do
+U28.4,U28,E06,BIS-03,9,Prepare,QA automation,Prepare matching estimated and actual plans for a date slice.,0.5,D2 AM,D2 AM,,To do
+U28.5,U28,E06,BIS-03,9,Verify,QA automation,Confirm only runtime evidence verifies accessed partitions. Flag ambiguous bounds without claiming a folding failure.,0.5,D8 PM,D8 PM,U28.4 U28.3,To do
+U29.1,U29,E05,DEV-03,9,Build,SQL diagnostics,"Check SELECT *, DISTINCT, repeated subqueries, sorting and cursor loops against available statement context.",1.5,D2 PM,D3 PM,U05.5 U18.5 U19.5 U21.5,To do
+U29.2,U29,E05,DEV-03,9,Build,Analysis engine,"Evaluate scalar UDF inlining, table variables and temporary objects with available plan and version evidence.",1.0,D5 AM,D5 PM,U29.1,To do
+U29.3,U29,E05,DEV-03,9,Build,Analysis engine,"Test suppressions for proven inlining, legitimate scans and ambiguous repeated work.",0.5,D6 AM,D6 AM,U29.2,To do
+U29.4,U29,E05,DEV-03,9,Prepare,QA automation,Prepare inlined and non-inlined UDFs and a valid scan.,0.5,D1 PM,D1 PM,,To do
+U29.5,U29,E05,DEV-03,9,Verify,QA automation,"Verify rule IDs, scope and absence of a blanket row-by-row or scan warning.",0.5,D7 PM,D7 PM,U29.4 U29.3,To do
+U36.1,U36,E04,NFR-04,9,Build,Analysis engine,"Stream only bounded XML and enforce 20 MiB and 50,000-node limits with an explanatory refusal beyond safe parsing limits.",2.0,D1 AM,D2 PM,U02.5 U11.5 U17.5 U30.5,To do
+U36.2,U36,E04,NFR-04,9,Build,Analysis engine,Prioritize visible branches and compact summaries for graph-budget overflow. Add worker cancellation and memory checks.,2.0,D3 AM,D4 PM,U36.1,To do
+U36.3,U36,E04,NFR-04,9,Build,SSMS client,"Measure first usable tree, implement summary navigation and test both sides of the file and node limits.",1.5,D5 AM,D6 AM,U36.2,To do
+U36.4,U36,E04,NFR-04,9,Prepare,QA automation,"Prepare a 5,000-node plan, exact-limit fixtures and over-limit input.",0.5,D1 AM,D1 AM,,To do
+U36.5,U36,E04,NFR-04,9,Verify,QA automation,Validate 100 opens with p95 at most three seconds. Confirm a clear refusal above safe limits and usable summaries within them.,1.0,D6 PM,D7 AM,U36.4 U36.3,To do
+U20.1,U20,E03,CAC-02,10,Build,SQL diagnostics,Join statement totals to the visible set of parent handles and compilation generations. Keep entries with no counters.,1.0,D4 PM,D5 AM,U15.5,To do
+U20.2,U20,E03,CAC-02,10,Build,SQL diagnostics,"Rank by size, age, lookups, executions and single-use ad hoc bytes without summing repeated parent sizes.",1.5,D5 PM,D6 PM,U20.1,To do
+U20.3,U20,E03,CAC-02,10,Build,SQL diagnostics,Add statement drill-down view models and fixtures for evicted plans and changed compilation boundaries.,1.0,D7 AM,D7 PM,U20.2,To do
+U20.4,U20,E03,CAC-02,10,Prepare,QA automation,Prepare a procedure with ten calls and different cache lookup counts.,0.5,D2 AM,D2 AM,,To do
+U20.5,U20,E03,CAC-02,10,Verify,QA automation,"Run QA-02. Check ranking, retained unknowns and one allocation across five statements.",0.5,D8 AM,D8 AM,U20.4 U20.3,To do
+U22.1,U22,E01,UX-04,10,Build,SQL diagnostics,"Expose stable paged ordering and filters for database, window, query, plan, known application and resource.",1.5,D1 AM,D2 AM,F05.5 U08.5 U15.5 U16.5,To do
+U22.2,U22,E01,UX-04,10,Build,SSMS client,"Build sortable cache and history grids with source labels, row details and keyboard-accessible filtering.",2.0,D2 PM,D4 AM,U22.1,To do
+U22.3,U22,E01,UX-04,10,Build,SSMS client,Persist drill-down state and pin a read-only comparison. Reset paging when the target changes.,2.0,D4 PM,D6 AM,U22.2,To do
+U22.4,U22,E01,UX-04,10,Prepare,QA automation,Seed 150 rows with tied resource values and unknown application names.,0.5,D1 PM,D1 PM,,To do
+U22.5,U22,E01,UX-04,10,Verify,QA automation,"Open row 120, inspect its plan and return. Verify the pinned scope, row, ordering and filters.",0.5,D6 PM,D6 PM,U22.4 U22.3,To do
+U23.1,U23,E03,NFR-03,10,Build,SQL diagnostics,Cap diagnostic reads and scope cache detail to requested rows. Add instrumentation for polling CPU and eager plan fetches.,2.0,D2 PM,D4 AM,F05.5 U06.5 U10.5 U15.5,To do
+U23.2,U23,E03,NFR-03,10,Build,Platform & test,"Implement manual default, optional 15 s sampling, a single in-flight read per target and 5 s diagnostic timeout.",1.5,D4 PM,D5 PM,U23.1,To do
+U23.3,U23,E03,NFR-03,10,Build,Platform & test,"Add visibility pause, cancellation and bounded backoff with injected-clock concurrency tests.",1.0,D6 AM,D6 PM,U23.2,To do
+U23.4,U23,E03,NFR-03,10,Prepare,QA automation,Prepare paired reference workloads and delayed read faults.,0.5,D1 AM,D1 AM,,To do
+U23.5,U23,E03,NFR-03,10,Verify,QA automation,Measure CPU over 30 paired minutes. Confirm overhead below one percentage point and no overlapping or bulk XML reads.,1.0,D7 AM,D7 PM,U23.4 U23.3,To do
+U27.1,U27,E03,NFR-02,11,Build,SQL diagnostics,Instrument first useful display from refresh to the initial 50 rows. Record timeouts and denied requests separately.,1.0,D5 AM,D5 PM,U20.5 U22.5 U23.5,To do
+U27.2,U27,E03,NFR-02,11,Build,SQL diagnostics,"Tune bounded projections, page keys and lazy enrichment. Recheck ties, missing counts and ordering after optimization.",1.5,D6 AM,D7 AM,U27.1,To do
+U27.3,U27,E03,NFR-02,11,Build,SQL diagnostics,Add repeatable warm cache and live grid timing runs against the reference workload.,1.0,D7 PM,D8 AM,U27.2,To do
+U27.4,U27,E03,NFR-02,11,Prepare,QA automation,Warm the approved target and freeze the reference workload profile.,0.5,D3 AM,D3 AM,,To do
+U27.5,U27,E03,NFR-02,11,Verify,QA automation,Review 100 trials per grid. Confirm p95 no more than two seconds and report every failed attempt.,0.5,D8 PM,D8 PM,U27.4 U27.3,To do
+U34.1,U34,E01,UX-06,11,Build,Platform & test,"Apply the safe projection to both exporters. Encode HTML, neutralize CSV formulas and refuse unknown sensitive fields.",1.5,D1 AM,D2 AM,U02.5 U12.5 U22.5 U26.4,To do
+U34.2,U34,E01,UX-06,11,Build,Platform & test,"Build offline HTML and machine-readable metric rows with provenance, coverage, decisions and verification steps.",1.0,D2 PM,D3 AM,U34.1,To do
+U34.3,U34,E01,UX-06,11,Build,SSMS client,"Add redaction preview, output selection, local save and cancel behavior. Recheck case reopening.",1.0,D3 PM,D4 AM,U34.2,To do
+U34.4,U34,E01,UX-06,11,Prepare,QA automation,"Seed raw SQL, XML attributes, paths, comments and formula-like values.",0.5,D1 AM,D1 AM,,To do
+U34.5,U34,E01,UX-06,11,Verify,QA automation,"Run QA-04. Open both outputs, inspect source and verify the report values match the saved case.",0.5,D4 PM,D4 PM,U34.4 U34.3,To do
+U35.1,U35,E06,BIS-02,11,Build,SQL diagnostics,"Match filters, unused projections, sorts, DISTINCT, aggregates and joins to available source and operator evidence.",2.0,D1 AM,D2 PM,U19.5 U28.5 U29.5 U31.5,To do
+U35.2,U35,E06,BIS-02,11,Build,SQL diagnostics,Compare input and output at the correct grain. Identify repeated sorts and spills only with supporting metadata.,2.0,D3 AM,D4 PM,U35.1,To do
+U35.3,U35,E06,BIS-02,11,Build,Analysis engine,"Add a join-expansion finding with both row counts, alternative explanations and a business-key validation step.",1.5,D5 AM,D6 AM,U35.2,To do
+U35.4,U35,E06,BIS-02,11,Prepare,QA automation,"Prepare many-to-many, deliberate aggregation and late-filter fixtures.",0.5,D2 AM,D2 AM,,To do
+U35.5,U35,E06,BIS-02,11,Verify,QA automation,Check each finding and confirm no generic duplicate-removal recommendation. Walk the BI case with a reviewer.,1.0,D6 PM,D7 AM,U35.4 U35.3,To do
+U38.1,U38,E01,UX-05,11,Build,SSMS client,"Audit focus order, navigation, keyboard shortcuts, high contrast and accessible names across grids and dialogs.",2.0,D5 AM,D6 PM,U17.5 U21.5 U22.5 U30.5 U34.5,To do
+U38.2,U38,E01,UX-05,11,Build,SSMS client,"Add operator tree descriptions, visible focus, numeric labels and controlled announcements for worker state changes.",2.0,D7 AM,D8 PM,U38.1,To do
+U38.3,U38,E01,UX-05,11,Build,SSMS client,"Verify narrow docking, 200% scaling and user preference persistence. Fix focus traps and clipped commands.",1.0,D9 AM,D9 PM,U38.2,To do
+U38.4,U38,E01,UX-05,11,Prepare,QA automation,Prepare a keyboard-only review route and a screen-reader checklist.,0.5,D1 PM,D1 PM,,To do
+U38.5,U38,E01,UX-05,11,Verify,QA automation,"Complete navigation through search, inspection, Stop and export at 200% with high contrast. Recheck on the signed build.",1.0,D10 AM,D10 PM,U38.4 U38.3,To do
+F06.1,F06,E08,,11,Build,Platform & test,"Package matched host and worker builds with a signed manifest, exact prerequisites and supported-build detection.",1.5,D5 AM,D6 AM,F01.5 F04.5 F12.4 U14.5 U34.5,To do
+F06.2,F06,E08,,11,Build,Platform & test,"Rehearse upgrade, disable, rollback and clean removal in standard-user and managed install profiles.",1.5,D6 PM,D7 PM,F06.1,To do
+F06.3,F06,E08,,11,Build,Platform & test,"Publish offline help, known limitations, recovery steps and build provenance. Verify migrated case handling.",1.0,D8 AM,D8 PM,F06.2,To do
+F06.4,F06,E08,,11,Prepare,QA automation,Prepare fresh and prior-version machine images.,0.5,D2 PM,D2 PM,,To do
+F06.5,F06,E08,,11,Verify,QA automation,"Exercise clean install, upgrade, worker mismatch, rollback and removal. Record the restored state and any retained user data.",1.0,D9 AM,D9 PM,F06.4 F06.3,To do
+F07.1,F07,E08,,12,Build,Platform & test,"Freeze the approved target registry and run cross-user, certificate, retention and stale-session checks on the candidate.",1.5,D1 AM,D2 AM,F06.5 U01.5 U02.5 U06.5 U07.5 U12.5 U14.5 U24.5 U33.5 U34.5,To do
+F07.2,F07,E08,,12,Build,Platform & test,"Review every log and export surface against seeded values. Recheck unknown targets, rejected batches and bounded results.",2.0,D2 PM,D4 AM,F07.1,To do
+F07.3,F07,E08,,12,Build,Platform & test,Reproduce cancellation and profile switching. Prepare a redacted artifact bundle for the security reviewer.,1.0,D4 PM,D5 AM,F07.2,To do
+F07.4,F07,E08,,12,Prepare,QA automation,"Select the signed build, security fixtures and prior results for comparison.",0.5,D2 AM,D2 AM,,To do
+F07.5,F07,E08,,12,Verify,QA automation,Independently execute QA-03 and QA-04. Verify marker scans and record the security review disposition.,1.5,D7 PM,D8 PM,F07.4 F07.3,To do
+F08.1,F08,E08,,12,Build,SQL diagnostics,"Run the version and permission matrix on reset snapshots. Compare live, cache and historical values with reference captures.",2.0,D1 AM,D2 PM,F02.5 F05.5 F06.5 U10.5 U15.5 U20.5 U23.5 U27.5 U36.5,To do
+F08.2,F08,E08,,12,Build,SQL diagnostics,"Recheck page latency, collection overhead and missed polls under controlled CPU and network load. Run QA-02.",2.0,D3 AM,D4 PM,F08.1,To do
+F08.3,F08,E08,,12,Build,Analysis engine,"Repeat rapid editing, large-plan and cancellation measurements with the final worker and overlays enabled.",2.0,D1 AM,D2 PM,F02.5 F05.5 F06.5 U10.5 U15.5 U20.5 U23.5 U27.5 U36.5,To do
+F08.4,F08,E08,,12,Prepare,QA automation,Validate fixture versions and clock synchronization.,0.5,D1 PM,D1 PM,,To do
+F08.5,F08,E08,,12,Verify,QA automation,Audit QA-02 and all raw NFR samples. Recalculate percentiles and resource deltas before sign-off.,1.5,D6 AM,D7 AM,F08.4 F08.3 F08.2,To do
+F09.1,F09,E08,,12,Build,SSMS client,"Run a DBA cache and live review, BI row-flow review and developer rewrite comparison on an approved pilot image.",2.0,D1 AM,D2 PM,F06.5 U03.5 U04.5 U05.5 U08.5 U09.5 U11.5 U13.5 U16.5 U17.5 U18.5 U19.5 U21.5 U22.5 U25.5 U26.4 U28.5 U29.5 U30.5 U31.5 U32.5 U35.5 U37.5 U38.5 U39.4,To do
+F09.2,F09,E08,,12,Build,SSMS client,"Observe keyboard review at high contrast, restore after disconnection and first-use help. Record errors with build and fixture identifiers.",1.5,D3 AM,D4 AM,F09.1,To do
+F09.3,F09,E08,,12,Build,Analysis engine,"Review seeded diagnoses and rules with subject experts. Record unsupported claims, escapes and high-impact finding precision.",1.5,D3 AM,D4 AM,F06.5 U03.5 U04.5 U05.5 U08.5 U09.5 U11.5 U13.5 U16.5 U17.5 U18.5 U19.5 U21.5 U22.5 U25.5 U26.4 U28.5 U29.5 U30.5 U31.5 U32.5 U35.5 U37.5 U38.5 U39.4,To do
+F09.4,F09,E08,,12,Prepare,QA automation,Prepare consented observation scripts and a restricted-user QA-01 run.,0.5,D1 AM,D1 AM,,To do
+F09.5,F09,E08,,12,Verify,QA automation,"Verify selection isolation and offline recovery, then reconcile all three walkthroughs and attach participant outcomes.",1.5,D4 PM,D5 PM,F09.4 F09.3 F09.2,To do
+F10.1,F10,E08,,12,Build,SSMS client,"Reconcile the exact candidate hash, evidence index, known limitations, install notes and supported host matrix.",1.0,D9 AM,D9 PM,F07.5 F08.5 F09.5,To do
+F10.2,F10,E08,,12,Build,Platform & test,"Review rollback readiness, package signature and access list. Stage the pilot distribution only if the release gates pass.",1.0,D9 AM,D9 PM,F07.5 F08.5 F09.5,To do
+F10.3,F10,E08,,12,Prepare,QA automation,Prepare a 35-ID checklist and a four-scenario evidence matrix.,0.5,D2 PM,D2 PM,,To do
+F10.4,F10,E08,,12,Verify,QA automation,"Validate approvals and record release or hold with owner, unmet evidence and retest plan. Archive the signed decision.",1.0,D10 AM,D10 PM,F10.3 F10.2 F10.1,To do

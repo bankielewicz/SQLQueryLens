@@ -1,0 +1,6 @@
+SSMS Query Analyzer | Phase 1 | Plan 1.1 | PRD 1.1 | 21 December 2026, revised 22 December
+This is the maintained plan. The original 1.0 CSVs, workbook and sprint guide are preserved unchanged in docs/03-phase-1. Every 1.0 ID is retained. F11, F12 and U39 are new.
+These UTF-8 CSVs form a generic planning interchange. Choose field mappings in your tracker before import. No live issues have been created.
+Create epics first, then items, then tasks. Preserve IDs as text. F items are delivery enablers without a separate PRD ID. U items are user stories. Sprint numbers are relative. The Release column in 02-items.csv names R1 Offline MVP, R2 Verified rewrites or R3 Live evidence and pilot.
+Only task effort is additive. Parent totals are summaries. Import dependencies at one level to avoid duplicate links. Item blockers govern engineering start. QA fixture prep can start early. Each task dependency requires completion of its predecessor. Task IDs use a dot as a separator. Multi-ID lists use spaces except for Items in coverage, which uses a comma and a space.
+All estimates are person-days. AM and PM are inclusive half-day slots in an example ten-day sprint. Slots keep each role within eight planned days per sprint. The 1.0 workbook does not reflect plan 1.1. A release decision requires human review.

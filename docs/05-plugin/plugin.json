@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ssms-project-workflow",
+  "version": "1.0.0",
+  "description": "Plan, implement, review, fix, verify and hand off SSMS Query Analyzer work using the project's Phase 1 task IDs.",
+  "author": {"name": "SSMS Query Analyzer Project"},
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SSMS Project Workflow",
+        "shortDescription": "From task to tested change",
+        "longDescription": "Choose work from the Query Analyzer backlog, check prerequisite evidence and implement a scoped change. Review the diff, resolve findings, verify acceptance criteria and prepare a traceable handoff. Uses the project checkout and available Codex tools. Windows host verification requires a suitable Windows environment.",
+        "developerName": "SSMS Query Analyzer Project",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Plan F01.1 for the SSMS Query Analyzer project and list the Windows checks that require evidence.",
+          "Run the development workflow for F03.1 in my checkout, including tests, review and a handoff.",
+          "Review the current U11.1 diff against the project requirements without changing any files."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "logoDark": "./assets/icon-dark.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "brandColor": "#08786D",
+        "brandColorDark": "#83E3D2"
+      }
+    }
+  }
+}

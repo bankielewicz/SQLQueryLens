@@ -1,0 +1,13 @@
+{
+  "plugin_id": "plugins_6b1c9ef8cc048191920147d74719ebb4",
+  "name": "ssms-project-workflow",
+  "description": "Plan, implement, review, fix, verify and hand off SSMS Query Analyzer work using the project's Phase 1 task IDs.",
+  "version": "1.0.0",
+  "current_release_id": "pluginrel_6b1c9ef96fb48191a30920892bda5954",
+  "scope": "USER",
+  "discoverability": "PRIVATE",
+  "plugin_url": "https://chatgpt.com/plugins/plugins_6b1c9ef8cc048191920147d74719ebb4",
+  "release_id": "pluginrel_6b1c9ef96fb48191a30920892bda5954",
+  "latest_release_id": "pluginrel_6b1c9ef96fb48191a30920892bda5954",
+  "status": "created"
+}

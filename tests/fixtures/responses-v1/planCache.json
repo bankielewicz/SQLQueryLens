@@ -1,0 +1,188 @@
+[
+  {
+    "request": {
+      "type": "request",
+      "schemaVersion": 1,
+      "requestId": "r1",
+      "operation": "double.planCache",
+      "target": { "key": "lab-b", "scope": "database", "principalScope": "reader-b", "databaseId": "db-b" },
+      "timeoutMs": 5000
+    },
+    "response": [
+      {
+        "type": "batch",
+        "requestId": "r1",
+        "evidence": {
+          "schemaVersion": 1,
+          "capture": {
+            "target": { "key": "lab-b", "scope": "database", "principalScope": "reader-b", "databaseId": "db-b" },
+            "source": "planCache",
+            "mode": "manual",
+            "resetEpoch": "cache-b-2",
+            "captured": { "startUtc": "2026-12-01T12:02:00Z", "endUtc": "2026-12-01T12:02:01Z" },
+            "localTimeZone": "UTC"
+          },
+          "statement": { "key": "s1", "moduleKey": "module-a" },
+          "plan": { "key": "p1", "statementKey": "s1", "kind": "compiled", "handle": "handle-a", "compileGeneration": 1 },
+          "rows": [
+            {
+              "metric": {
+                "name": "planSize",
+                "unit": "bytes",
+                "grain": "snapshot",
+                "observed": { "startUtc": "2026-12-01T12:02:00Z", "endUtc": "2026-12-01T12:02:00Z" },
+                "quality": { "coverage": "complete", "freshness": "current" },
+                "reading": { "kind": "measured", "value": 81920 }
+              }
+            },
+            {
+              "metric": {
+                "name": "cacheLookups",
+                "unit": "count",
+                "grain": "cumulative",
+                "observed": { "startUtc": "2026-12-01T12:02:00Z", "endUtc": "2026-12-01T12:02:00Z" },
+                "quality": { "coverage": "complete", "freshness": "current" },
+                "reading": { "kind": "measured", "value": 11 }
+              }
+            },
+            {
+              "metric": {
+                "name": "executionCount",
+                "unit": "count",
+                "grain": "cumulative",
+                "observed": { "startUtc": "2026-12-01T10:00:00Z", "endUtc": "2026-12-01T12:02:00Z" },
+                "quality": { "coverage": "complete", "freshness": "current" },
+                "reading": { "kind": "measured", "value": 10 }
+              }
+            },
+            {
+              "metric": {
+                "name": "totalCpuTime",
+                "unit": "microseconds",
+                "grain": "cumulative",
+                "observed": { "startUtc": "2026-12-01T10:00:00Z", "endUtc": "2026-12-01T12:02:00Z" },
+                "quality": { "coverage": "complete", "freshness": "current" },
+                "reading": { "kind": "measured", "value": 900000, "sampleCount": 10 }
+              }
+            },
+            {
+              "nodeId": 0,
+              "metric": {
+                "name": "actualRows",
+                "unit": "rows",
+                "grain": "execution",
+                "observed": { "startUtc": "2026-12-01T12:02:00Z", "endUtc": "2026-12-01T12:02:00Z" },
+                "quality": { "coverage": "unknown", "freshness": "current" },
+                "reading": { "kind": "unavailable", "reason": "notCaptured" }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "batch",
+        "requestId": "r1",
+        "evidence": {
+          "schemaVersion": 1,
+          "capture": {
+            "target": { "key": "lab-b", "scope": "database", "principalScope": "reader-b", "databaseId": "db-b" },
+            "source": "planCache",
+            "mode": "manual",
+            "resetEpoch": "cache-b-2",
+            "captured": { "startUtc": "2026-12-01T12:02:00Z", "endUtc": "2026-12-01T12:02:01Z" },
+            "localTimeZone": "UTC"
+          },
+          "statement": { "key": "s2", "moduleKey": "module-a" },
+          "plan": { "key": "p2", "statementKey": "s2", "kind": "compiled", "handle": "handle-a", "compileGeneration": 1 },
+          "rows": [
+            {
+              "metric": {
+                "name": "executionCount",
+                "unit": "count",
+                "grain": "cumulative",
+                "observed": { "startUtc": "2026-12-01T10:00:00Z", "endUtc": "2026-12-01T12:02:00Z" },
+                "quality": { "coverage": "complete", "freshness": "current" },
+                "reading": { "kind": "measured", "value": 4 }
+              }
+            },
+            {
+              "metric": {
+                "name": "totalCpuTime",
+                "unit": "microseconds",
+                "grain": "cumulative",
+                "observed": { "startUtc": "2026-12-01T10:00:00Z", "endUtc": "2026-12-01T12:02:00Z" },
+                "quality": { "coverage": "complete", "freshness": "current" },
+                "reading": { "kind": "measured", "value": 0, "sampleCount": 4 }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "batch",
+        "requestId": "r1",
+        "evidence": {
+          "schemaVersion": 1,
+          "capture": {
+            "target": { "key": "lab-b", "scope": "database", "principalScope": "reader-b", "databaseId": "db-b" },
+            "source": "planCache",
+            "mode": "manual",
+            "resetEpoch": "cache-b-2",
+            "captured": { "startUtc": "2026-12-01T12:02:00Z", "endUtc": "2026-12-01T12:02:01Z" },
+            "localTimeZone": "UTC"
+          },
+          "statement": { "key": "s3" },
+          "plan": { "key": "p3", "statementKey": "s3", "kind": "compiled", "handle": "handle-b" },
+          "rows": [
+            {
+              "metric": {
+                "name": "planSize",
+                "unit": "bytes",
+                "grain": "snapshot",
+                "observed": { "startUtc": "2026-12-01T12:02:00Z", "endUtc": "2026-12-01T12:02:00Z" },
+                "quality": { "coverage": "complete", "freshness": "current" },
+                "reading": { "kind": "measured", "value": 16384 }
+              }
+            },
+            {
+              "metric": {
+                "name": "cacheLookups",
+                "unit": "count",
+                "grain": "cumulative",
+                "observed": { "startUtc": "2026-12-01T12:02:00Z", "endUtc": "2026-12-01T12:02:00Z" },
+                "quality": { "coverage": "complete", "freshness": "current" },
+                "reading": { "kind": "measured", "value": 1 }
+              }
+            },
+            {
+              "metric": {
+                "name": "executionCount",
+                "unit": "count",
+                "grain": "cumulative",
+                "observed": { "startUtc": "2026-12-01T12:02:00Z", "endUtc": "2026-12-01T12:02:00Z" },
+                "quality": { "coverage": "unknown", "freshness": "current" },
+                "reading": { "kind": "unavailable", "reason": "notCaptured" }
+              }
+            },
+            {
+              "metric": {
+                "name": "totalCpuTime",
+                "unit": "microseconds",
+                "grain": "cumulative",
+                "observed": { "startUtc": "2026-12-01T12:02:00Z", "endUtc": "2026-12-01T12:02:00Z" },
+                "quality": { "coverage": "unknown", "freshness": "current" },
+                "reading": { "kind": "unavailable", "reason": "notCaptured" }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "completed",
+        "requestId": "r1",
+        "coverage": "partial",
+        "warnings": ["1 cached plan has no statement counters."]
+      }
+    ]
+  }
+]

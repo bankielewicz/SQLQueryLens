@@ -1,0 +1,20 @@
+{
+  "name": "ssms-local",
+  "interface": {
+    "displayName": "SSMS Local"
+  },
+  "plugins": [
+    {
+      "name": "ssms-project-workflow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ssms-project-workflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
