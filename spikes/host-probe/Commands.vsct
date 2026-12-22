@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+  <Commands package="probePackage">
+    <Groups>
+      <Group guid="probeCommands" id="ToolsGroup" priority="0x0900">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+      <Group guid="probeCommands" id="EditorGroup" priority="0x0900">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_CODEWIN" />
+      </Group>
+      <Group guid="probeCommands" id="QueryGroup" priority="0x0900">
+        <Parent guid="ssmsQueryEditor" id="QueryContextMenu" />
+      </Group>
+    </Groups>
+    <Buttons>
+      <Button guid="probeCommands" id="OpenPane" priority="0x0100" type="Button">
+        <Parent guid="probeCommands" id="ToolsGroup" />
+        <Strings>
+          <ButtonText>Query Analyzer Host Probe</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="probeCommands" id="ShowSelection" priority="0x0100" type="Button">
+        <Parent guid="probeCommands" id="EditorGroup" />
+        <Strings>
+          <ButtonText>Show Selection in Host Probe</ButtonText>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+  <!-- SSMS 22 query windows use their own right-click menu. The standard one above is reported to appear only for
+       SQL object documents and while debugging. Microsoft does not document the SSMS menu ID, so the test records
+       where the command appears. -->
+  <CommandPlacements>
+    <CommandPlacement guid="probeCommands" id="ShowSelection" priority="0x0100">
+      <Parent guid="probeCommands" id="QueryGroup" />
+    </CommandPlacement>
+  </CommandPlacements>
+  <Symbols>
+    <GuidSymbol name="probePackage" value="{2f0d5a0e-4b57-4a5e-8f0b-6a1f3a2c9b10}" />
+    <GuidSymbol name="probeCommands" value="{8d6e7a35-0c1f-4a53-b0d6-3a7c5b9e4f11}">
+      <IDSymbol name="ToolsGroup" value="0x1010" />
+      <IDSymbol name="EditorGroup" value="0x1020" />
+      <IDSymbol name="QueryGroup" value="0x1030" />
+      <IDSymbol name="OpenPane" value="0x0100" />
+      <IDSymbol name="ShowSelection" value="0x0101" />
+    </GuidSymbol>
+    <GuidSymbol name="ssmsQueryEditor" value="{33F13AC3-80BB-4ECB-85BC-225435603A5E}">
+      <IDSymbol name="QueryContextMenu" value="0x0050" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

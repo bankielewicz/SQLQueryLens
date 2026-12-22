@@ -12,6 +12,7 @@ The user approved building a dockable third-party extension even though Microsof
 | Registration route | Use the standard VSIX installer and public Visual Studio SDK interfaces only. Target `Microsoft.VisualStudio.Ssms`, amd64, with a bounded version range. No copied files, registry edits or patches to SSMS. |
 | Known update risk | Microsoft [reported](https://techcommunity.microsoft.com/t5/sql-server-blog/announcing-database-instructions-and-a-lot-of-fixes-in-sql/ba-p/4494468) in February 2026 that SSMS 22.3 did not work with certain third-party extensions after SqlClient and SMO updates. Keep those libraries out of the host package. |
 | Installation | The approval covers building. Installing in a live SSMS profile needs separate approval. Use a disposable Windows profile or VM. |
+| First install test | On 22 December the owner offered their own PC for a test of the [host probe](../spikes/host-probe/README.md). It would use a separate SSMS profile in the same Windows account. It would show whether the probe loads and docks, but it would not replace the disposable profile above. **NOT_RUN.** Each install still needs approval. |
 | Signing and distribution | Undecided. Settle before F01.5. |
 
 ### Recorded host experience
@@ -22,6 +23,8 @@ Two sibling projects on this workstation already load panes in SSMS 22. Their re
 | --- | --- | --- |
 | Studio probe, `../SSMS/spikes/ssms-studio-probe`, 29 October 2026, SSMS 22.11.3 (22.11.12328.437 x64). Report in `../SSMS/docs/specs/ssms-studio/evidence/feasibility/20261029T205035Z`. | Normal VSIX install and removal, docking, resizing, selection capture, worker success, cancellation, timeout and failure, and restart without the probe. | Its own conclusion is inconclusive. Connection state, side effects, busy and start timing, and preservation of shared metadata were not established. One shared extension index changed. |
 | `../ssms-agent-job-manager-prototype` | A .NET Framework 4.8 VSIX with a WPF pane. Its qualification notes record an installed 0.2.0 build. | A different product with different access. Not retested here. |
+
+On 22 December neither folder was found beside this repository, so these records could not be rechecked.
 
 The probe manifest accepts only 22.11.x and this workstation has 22.13.0. Repeat the host checks on 22.13.0. Give priority to the gaps above, especially connection state before and after each action.
 
