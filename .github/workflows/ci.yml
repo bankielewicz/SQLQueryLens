@@ -1,0 +1,65 @@
+# Builds, tests and checks every pull request and every change on main. See docs/ci-workflows.md.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A new push replaces the run of the same pull request. Every push to main keeps its own run.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Build, test and coverage
+    # SSMS runs only on Windows, and so does the shipped worker.
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      SDK: 10.0.405
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: ${{ env.SDK }}
+      # The image also has a newer SDK, which would win without this. F04.1 decides on a permanent global.json.
+      - name: Use the .NET 10 SDK
+        run: |
+          dotnet new globaljson --sdk-version "$SDK" --roll-forward disable
+          dotnet --version
+          dotnet tool restore
+      - name: Tests of the checking tools
+        run: python -m unittest discover -s tools
+      # Uses stand-ins. The runner has no SSMS, and nothing is installed.
+      - name: Tests of the install script
+        run: pwsh -NoProfile -File tools/Test-InstallScript.ps1
+      - name: Build, tests and branch coverage
+        run: python tools/check_coverage.py --output artifacts/coverage
+      - name: Formatting
+        run: |
+          for project in src/QueryAnalyzer.Core src/QueryAnalyzer.Worker tests/QueryAnalyzer.Core.Tests; do
+            dotnet restore "$project"
+            dotnet format whitespace "$project" --verify-no-changes --no-restore
+          done
+      - name: Backlog consistency
+        run: python tools/check_plan.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: coverage
+          path: artifacts/coverage/coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14

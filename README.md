@@ -79,6 +79,7 @@ Select the second statement in a synthetic batch. The docked pane should show th
 - [docs/host-evidence.md](docs/host-evidence.md) separates documented support, workstation inventory and pending Windows checks.
 - [docs/ssms-extension.md](docs/ssms-extension.md) explains how to build, install and test an extension for SSMS 22, with sources. [spikes/host-probe](spikes/host-probe/README.md) is a small test extension that builds but has not been loaded in SSMS.
 - [.claude/skills/ssms-extension](.claude/skills/ssms-extension/README.md) is a Claude Code plugin that guides work on the extension and its mockups.
+- [docs/ci-workflows.md](docs/ci-workflows.md) lists the GitHub workflows to adopt and explains the branch coverage floor. The first, [ci.yml](.github/workflows/ci.yml), is written.
 - [docs/diagnostics](docs/diagnostics/README.md) records how Microsoft and SQL Server experts diagnose problems, with sources. Its starting list of edge cases is approved. The rest is research that a DBA still has to [review](docs/diagnostics/review.md).
 - [prompts/next-change.md](prompts/next-change.md) gives a reusable implementation request and an independent review request.
 - [backlog/source](backlog/source/README.txt) contains the maintained planning CSVs. The original 1.0 CSVs are preserved in `docs/03-phase-1`.

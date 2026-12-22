@@ -17,7 +17,15 @@ The product is a planned SSMS extension that proves a SQL rewrite is both correc
 
 Run the `/ssms-extension:develop` skill before any SSMS extension work, including installs and troubleshooting. Run `/ssms-extension:mockup` before drawing or changing a screen. Both belong to the project plugin in `.claude/skills/ssms-extension`, which relies on `docs/ssms-extension.md`, the sourced guide. `spikes/host-probe` is a test extension for F01.1 that builds but has not been loaded in SSMS.
 
-Read `docs/host-evidence.md` before touching anything host-related, and `docs/handoffs/` for what is done and what is next. The latest record is `2026-12-22-ssms-extension.md`, which covers the extension research, host probe and plugin. The latest finished task is F03.3, and the next task is F03.4. Several records share that date, so do not rely on file order. Update this line with each handoff.
+Read `docs/host-evidence.md` before touching anything host-related, and `docs/handoffs/` for what is done and what is next. The latest record is `2026-12-22-ci-and-test-first.md`, which covers the CI workflow, coverage floor and test-first rules. `2026-12-22-ssms-extension.md` covers the extension research, host probe and plugin. The latest finished task is F03.3, and the next task is F03.4. Several records share that date, so do not rely on file order. Update this line with each handoff.
+
+## Test first, then review
+
+Every code change follows the section of the same name in `AGENTS.md`: failing test, code, refactor, coverage, then a review by someone who did not write it. This applies even when the request does not mention tests. In Claude Code:
+
+- **Red:** a failing test prints `FAIL`, its name and the exception type. Show that line before you write the code. Python tools use `unittest`.
+- **Review:** start a fresh agent to review the full diff without changing it. Give it the task, the acceptance criteria and the review procedure, not your conclusions. The `/code-review` skill can add findings, but a review by the session that wrote the change is a self-review.
+- **Done** means that the tests and coverage pass and that the review findings are settled. Otherwise say which step is open.
 
 ## Commands
 
@@ -26,11 +34,16 @@ From the repository root:
 ```sh
 dotnet build tests/QueryAnalyzer.Core.Tests -c Release -warnaserror
 dotnet run --project tests/QueryAnalyzer.Core.Tests -c Release --no-build
+dotnet tool restore                          # once, for the coverage tool
+py -3 tools/check_coverage.py                # builds, runs the same tests, needs 90% branch coverage per project
+py -3 -m unittest discover -s tools          # tests of the checking tools, including check_vsix.py
+pwsh -NoProfile -File tools/Test-InstallScript.ps1   # tests Test-HostProbe.ps1 with stand-ins, about 35 s; close SSMS first
 py -3 tools/check_plan.py    # backlog consistency only, not product tests
 ```
 
 - The test project is a console executable with its own tiny runner. `dotnet test` does not apply, and there is no filter for running a single test: every run executes all of them in a moment. Judge the result by the exit code. `FAIL` lines go to stderr with the test name and exception type, no message.
 - The worker tests start the test executable again as a worker (`--worker`) with the synthetic operations in `SyntheticWorker.cs`. `-- --measure` prints cancel time, batch volume and start time instead of running tests. Bound every wait and every loop over worker messages, because a broken worker can send batches forever.
+- An ordinary coverage run silently leaves out the worker. `docs/ci-workflows.md` explains why, and lists the GitHub workflows to adopt. `.github/workflows/ci.yml` is the first.
 - `--no-build` runs the last binary, and fixtures are copied to the output at build time. Rebuild after editing code or fixtures.
 - There is no `global.json`, so `dotnet` uses the newest installed SDK, which may not be .NET 10. Record `dotnet --version` with any reported result. Pinning the tooling is backlog item F04.
 
