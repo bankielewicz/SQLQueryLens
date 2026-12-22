@@ -10,7 +10,7 @@ The repository is public, so [standard GitHub-hosted runners are free](https://d
 | --- | --- | --- |
 | **1. CI**, [`ci.yml`](../.github/workflows/ci.yml) | Every pull request and every change on `main` | Builds without warnings, runs all tests, requires at least 90% branch coverage in each project in `src`, and checks formatting and the backlog. It also tests the extension's install script and package check, with stand-ins instead of SSMS |
 
-Its commands were run on a workstation. The workflow itself has not run on GitHub yet.
+Its [first run on GitHub](https://github.com/bankielewicz/SQLQueryLens/actions/runs/51170641951) passed on 22 December 2026, in under two minutes.
 
 ## Adopt next
 
@@ -47,9 +47,9 @@ Its commands were run on a workstation. The workflow itself has not run on GitHu
 
 ## Settings that make the checks count
 
-A workflow only reports. Settings on `main` make it block a merge. Since 22 December the ruleset **Default** requires a pull request, with no approvals, and blocks deletion and force pushes. It does not require any check yet.
+A workflow only reports. Settings on `main` make it block a merge. Since 22 December the ruleset **Default** requires a pull request, with no approvals, and blocks deletion and force pushes. It also requires the check **Build, test and coverage**, so a pull request cannot be merged until that passes.
 
-1. Add the check named **Build, test and coverage** to that ruleset. Do this after its first run on GitHub.
+1. Keep the job's name in `ci.yml` and the name in the ruleset the same. If only one changes, every pull request waits for a check that never reports.
 2. Keep the number of approvals at zero while one account does everything. GitHub does not let [authors approve their own pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews), so nothing could be merged.
 3. Do not require a workflow that skips some changes by path. A skipped one [stays pending and blocks the merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks).
 

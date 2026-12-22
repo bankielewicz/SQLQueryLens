@@ -14,13 +14,26 @@ from pathlib import Path
 
 FLOOR = 90  # Percent of branches, for each project in src. Only the project owner lowers it.
 TEST_PROJECT = "tests/QueryAnalyzer.Core.Tests"
-TEST_OUTPUT = f"{TEST_PROJECT}/bin/Release/net10.0"
 
 
-def shipped(root):
-    source = root / "src"
+class Failed(Exception):
+    """The coverage could not be measured. The message says why."""
+
+
+def projects_in(root, folder):
+    source = root / folder
     # Any depth and any language, so that a project cannot be missed. Build output is not source.
-    return sorted(path.stem for path in source.rglob("*.*proj") if not {"bin", "obj"} & set(path.relative_to(source).parts))
+    return sorted(path for path in source.rglob("*.*proj") if not {"bin", "obj"} & set(path.relative_to(source).parts))
+
+
+def ask(root, project, name, run):
+    """The value of a project property. A project can change its assembly name and its output folder."""
+    answer = run(["dotnet", "msbuild", str(project), "-nologo", "-p:Configuration=Release", f"-getProperty:{name}"],
+                 cwd=root, capture_output=True, text=True)
+    value = answer.stdout.strip()
+    if answer.returncode or not value:
+        raise Failed(f"MSBuild did not give the {name} of {project}.")
+    return value
 
 
 def read(report):
@@ -42,10 +55,7 @@ def read(report):
     return projects
 
 
-def check(root, report):
-    names = shipped(root)
-    if not names:
-        return [f"No projects were found in {root / 'src'}."]
+def check(names, report):
     try:
         projects = read(report)
     except (OSError, ET.ParseError, TypeError, ValueError) as error:
@@ -66,21 +76,37 @@ def check(root, report):
             missed = sorted({(file.rsplit(f"/{name}/", 1)[-1], number) for file, number, _, ran, every in lines if ran < every})
             gaps = ", ".join(f"{file}:{number}" for file, number in missed)
             problems.append(f"{name} covers {covered} of {total} branches. The floor is {FLOOR}%. Not fully covered: {gaps}")
+    # One project can have no branches. If none has any, the report lost them.
+    if not problems and not any(line[4] for name in names for line in projects[name]):
+        problems.append("The report has no branch data, so the floor cannot be checked.")
     return problems
 
 
 def measure(root, report, run):
-    if run(["dotnet", "build", TEST_PROJECT, "-c", "Release", "-warnaserror", "--nologo"], cwd=root).returncode:
-        return ["The build failed."]
+    """Build, run the tests and write the report. Returns the assembly name of each project in src."""
+    # A build that skips unchanged code does not repeat its warnings, so compile everything again.
+    if run(["dotnet", "build", TEST_PROJECT, "-c", "Release", "-warnaserror", "--no-incremental", "--nologo"], cwd=root).returncode:
+        raise Failed("The build failed.")
+    names = [ask(root, project, "AssemblyName", run) for project in projects_in(root, "src")]
+    if not names:
+        raise Failed("No projects were found in src.")
+    # They would write the same file, so one would hide the other. Windows ignores case in file names.
+    if len({name.lower() for name in names}) < len(names):
+        raise Failed(f"Two projects in src have the same assembly name: {', '.join(names)}")
+    tests = root / ask(root, TEST_PROJECT, "TargetPath", run)
+    if not tests.is_file():
+        raise Failed(f"The TargetPath of {TEST_PROJECT} does not exist: {tests}")
     with tempfile.TemporaryDirectory() as folder:
         # The tool changes the files that it measures, so give it a copy.
         copy = Path(folder).resolve() / "tests"
-        shutil.copytree(root / TEST_OUTPUT, copy)
+        shutil.copytree(tests.parent, copy)
         # The worker runs with .NET diagnostics off, which also blocks the usual way to measure. Naming the files works.
-        files = [part for name in shipped(root) for part in ("--include-files", str(copy / f"{name}.dll"))]
+        files = [part for name in names for part in ("--include-files", str(copy / f"{name}.dll"))]
         code = run(["dotnet", "tool", "run", "dotnet-coverage", "collect", "--nologo", "--output-format", "cobertura",
-                    "--output", str(report), *files, "dotnet", str(copy / "QueryAnalyzer.Core.Tests.dll")], cwd=root).returncode
-    return [f"The tests failed, or the coverage tool did (exit code {code})."] if code else []
+                    "--output", str(report), *files, "dotnet", str(copy / tests.name)], cwd=root).returncode
+    if code:
+        raise Failed(f"The tests failed, or the coverage tool did (exit code {code}).")
+    return names
 
 
 def main(args=None, root=Path(__file__).resolve().parent.parent, run=subprocess.run):
@@ -92,7 +118,10 @@ def main(args=None, root=Path(__file__).resolve().parent.parent, run=subprocess.
         output.mkdir(parents=True, exist_ok=True)
         report = output / "coverage.xml"
         report.unlink(missing_ok=True)
-        problems = measure(root, report, run) or check(root, report)
+        try:
+            problems = check(measure(root, report, run), report)
+        except Failed as failure:
+            problems = [str(failure)]
     sys.stdout.flush()
     for problem in problems:
         print(f"FAIL {problem}", file=sys.stderr)

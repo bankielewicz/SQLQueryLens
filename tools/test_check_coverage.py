@@ -44,7 +44,7 @@ class CoverageTests(unittest.TestCase):
 
     def problems(self):
         with contextlib.redirect_stdout(io.StringIO()):
-            return check_coverage.check(self.root, self.report)
+            return check_coverage.check([path.stem for path in check_coverage.projects_in(self.root, "src")], self.report)
 
     def assertProblem(self, *parts):
         found = self.problems()
@@ -82,8 +82,14 @@ class CoverageTests(unittest.TestCase):
         self.assertProblem("One", "never ran")
 
     def test_a_project_without_branches_passes(self):
-        self.write(package("One", line(1)))
+        self.project("Two")
+        self.write(package("One", line(1)), package("Two", line(1, branches=(2, 2))))
         self.assertEqual([], self.problems())
+
+    def test_a_report_without_any_branch_data_fails(self):
+        self.project("Two")
+        self.write(package("One", line(1)), package("Two", line(1)), package("Two.Tests", line(1, branches=(2, 2))))
+        self.assertProblem("no branch data")
 
     def test_test_code_is_not_counted(self):
         self.write(package("One", line(1, branches=(2, 2))), package("One.Tests", line(1, branches=(0, 50))))
@@ -136,13 +142,6 @@ class CoverageTests(unittest.TestCase):
                    f'<lines>{line(6, branches=(4, 8))}</lines></class></classes></package>')
         self.assertProblem("4 of 8", "P.cs:6")
 
-    def test_no_shipped_projects_fails(self):
-        self.root = self.root / "empty"
-        with contextlib.redirect_stdout(io.StringIO()):
-            found = check_coverage.check(self.root, self.report)
-        self.assertEqual(1, len(found))
-        self.assertIn("No projects", found[0])
-
     def test_an_unreadable_report_fails_without_a_crash(self):
         self.report.write_text("<coverage", encoding="utf-8")
         self.assertProblem("cannot be read")
@@ -152,15 +151,19 @@ class CoverageTests(unittest.TestCase):
 
 
 class RunTests(unittest.TestCase):
-    """The command that runs the tests is replaced, so these need no .NET."""
+    """The commands are replaced, so these need no .NET."""
 
-    def run_main(self, exit_code, branches, build_code=0, old_report=False):
+    def run_main(self, exit_code, branches, build_code=0, old_report=False, assembly="One", framework="net10.0", answer=None, projects=("src/One/One.csproj",), names=None):
         self.commands = []
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
-            (root / "src" / "One").mkdir(parents=True)
-            (root / "src" / "One" / "One.csproj").write_text("<Project />", encoding="utf-8")
-            (root / check_coverage.TEST_OUTPUT).mkdir(parents=True)
+            for project in projects:
+                (root / project).parent.mkdir(parents=True)
+                (root / project).write_text("<Project />", encoding="utf-8")
+            builds = root / check_coverage.TEST_PROJECT / "bin" / "Release"
+            for folder in {"net10.0", framework}:
+                (builds / folder).mkdir(parents=True)
+                (builds / folder / "Tests.dll").write_text(folder, encoding="utf-8")
 
             good = f'<coverage><packages>{package("One", line(1, branches=(10, 10)))}</packages></coverage>'
             if old_report:
@@ -170,12 +173,21 @@ class RunTests(unittest.TestCase):
             def fake(command, **_):
                 self.commands.append(command[1])
                 if command[1] == "build":
+                    self.build = command
                     return subprocess.CompletedProcess(command, build_code)
+                if command[1] == "msbuild":
+                    name = command[-1].removeprefix("-getProperty:")
+                    if answer and name in answer:
+                        return subprocess.CompletedProcess(command, *answer[name])
+                    own = (names or {}).get(Path(command[2]).stem, assembly)
+                    value = {"AssemblyName": own, "TargetPath": builds / framework / "Tests.dll"}[name]
+                    return subprocess.CompletedProcess(command, 0, f"{value}\n")
                 self.measure = command
+                self.measured = [path.read_text(encoding="utf-8") for path in Path(command[-1]).parent.iterdir()]
                 if old_report:
                     return subprocess.CompletedProcess(command, exit_code)
                 target = Path(command[command.index("--output") + 1])
-                target.write_text(f'<coverage><packages>{package("One", line(1, branches=branches))}</packages></coverage>',
+                target.write_text(f'<coverage><packages>{package(assembly, line(1, branches=branches))}</packages></coverage>',
                                   encoding="utf-8")
                 return subprocess.CompletedProcess(command, exit_code)
 
@@ -198,7 +210,38 @@ class RunTests(unittest.TestCase):
     def test_it_builds_first_so_an_old_build_cannot_pass(self):
         self.run_main(0, (10, 10))
         self.assertEqual("build", self.commands[0])
-        self.assertEqual(2, len(self.commands))
+        self.assertEqual(["build", "tool"], [command for command in self.commands if command != "msbuild"])
+
+    def test_it_compiles_again_so_an_earlier_build_cannot_hide_a_warning(self):
+        self.run_main(0, (10, 10))
+        self.assertIn("-warnaserror", self.build)
+        self.assertIn("--no-incremental", self.build)
+
+    def test_a_build_for_an_earlier_framework_is_not_measured(self):
+        self.assertEqual((0, ""), self.run_main(0, (10, 10), framework="net11.0"))
+        self.assertEqual(["net11.0"], self.measured)
+        self.assertEqual("Tests.dll", Path(self.measure[-1]).name)
+
+    def test_a_project_with_its_own_assembly_name_is_measured(self):
+        self.assertEqual((0, ""), self.run_main(0, (10, 10), assembly="Other.Name"))
+        self.assertIn("Other.Name.dll", [Path(part).name for part in self.measure])
+
+    def test_two_projects_with_one_assembly_name_fail(self):
+        # Both would write the same file, so one would hide the other. Windows ignores case in file names.
+        for name in ("One", "ONE"):
+            with self.subTest(name):
+                code, errors = self.run_main(0, (10, 10), projects=["src/One/One.csproj", "src/Two/Two.csproj"], names={"Two": name})
+                self.assertEqual(1, code)
+                self.assertIn("same assembly name", errors)
+
+    def test_a_project_that_msbuild_cannot_describe_fails(self):
+        for name, reply in (("AssemblyName", (1, "error MSB4019")), ("AssemblyName", (0, "\n")),
+                            ("TargetPath", (0, "\n")), ("TargetPath", (0, "missing/Tests.dll\n"))):
+            with self.subTest(name=name, reply=reply):
+                code, errors = self.run_main(0, (10, 10), answer={name: reply})
+                self.assertEqual(1, code)
+                self.assertIn(name, errors)
+                self.assertNotIn("tool", self.commands)
 
     def test_the_coverage_tool_gets_the_full_path_of_the_copy(self):
         # A temporary folder can have a second spelling, such as RUNNER~1 on a GitHub machine. A link stands in for it.
@@ -214,6 +257,11 @@ class RunTests(unittest.TestCase):
         paths = [part for part in self.measure if part.endswith(".dll")]
         self.assertEqual(2, len(paths))
         self.assertEqual([], [path for path in paths if real not in Path(path).parents])
+
+    def test_no_shipped_projects_fails(self):
+        code, errors = self.run_main(0, (10, 10), projects=["elsewhere/One.csproj"])
+        self.assertEqual(1, code)
+        self.assertIn("No projects", errors)
 
     def test_a_failed_build_stops_before_the_tests(self):
         code, errors = self.run_main(0, (10, 10), build_code=1)

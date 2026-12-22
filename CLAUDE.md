@@ -38,6 +38,7 @@ dotnet tool restore                          # once, for the coverage tool
 py -3 tools/check_coverage.py                # builds, runs the same tests, needs 90% branch coverage per project
 py -3 -m unittest discover -s tools          # tests of the checking tools, including check_vsix.py
 pwsh -NoProfile -File tools/Test-InstallScript.ps1   # tests Test-HostProbe.ps1 with stand-ins, about 35 s; close SSMS first
+py -3 tools/check_format.py  # formatting of every project in src and tests, changes nothing
 py -3 tools/check_plan.py    # backlog consistency only, not product tests
 ```
 
@@ -45,15 +46,8 @@ py -3 tools/check_plan.py    # backlog consistency only, not product tests
 - The worker tests start the test executable again as a worker (`--worker`) with the synthetic operations in `SyntheticWorker.cs`. `-- --measure` prints cancel time, batch volume and start time instead of running tests. Bound every wait and every loop over worker messages, because a broken worker can send batches forever.
 - An ordinary coverage run silently leaves out the worker. `docs/ci-workflows.md` explains why, and lists the GitHub workflows to adopt. `.github/workflows/ci.yml` is the first.
 - `--no-build` runs the last binary, and fixtures are copied to the output at build time. Rebuild after editing code or fixtures.
+- `-warnaserror` misses warnings in code that an earlier build already compiled. `check_coverage.py` compiles everything again, so trust its result.
 - There is no `global.json`, so `dotnet` uses the newest installed SDK, which may not be .NET 10. Record `dotnet --version` with any reported result. Pinning the tooling is backlog item F04.
-
-Formatting check, once per project (Core, Worker and tests):
-
-```sh
-dotnet format whitespace src/QueryAnalyzer.Core/QueryAnalyzer.Core.csproj --verify-no-changes --no-restore
-dotnet format whitespace src/QueryAnalyzer.Worker/QueryAnalyzer.Worker.csproj --verify-no-changes --no-restore
-dotnet format whitespace tests/QueryAnalyzer.Core.Tests/QueryAnalyzer.Core.Tests.csproj --verify-no-changes --no-restore
-```
 
 Read-only view of a task's prerequisites. Pass only task IDs with recorded evidence to `--done`; omit the ID to list the earliest ready sprint:
 
