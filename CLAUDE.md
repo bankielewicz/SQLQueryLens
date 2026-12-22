@@ -3,6 +3,7 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 @AGENTS.md
+@ADD.md
 
 AGENTS.md is the working agreement (scope, data safety, verification, handoff) and takes precedence. The notes below add to it.
 
@@ -12,9 +13,11 @@ The product is a planned SSMS extension that proves a SQL rewrite is both correc
 
 - The user approved building the extension on 2026-12-21, although Microsoft does not support third-party SSMS extensions. Vendor support no longer blocks F01.2, but F01.1 is still open and comes first. Installing anything in a live SSMS profile still needs separate approval.
 - Phase 1 ships as R1 Offline MVP, R2 Verified rewrites, then R3 Live evidence and pilot. R1 opens no SQL connection. Check a card's release before starting it.
-- The host shell is shared with the Studio project in `../SSMS`. Where that code lives is still open and must be settled in F01.2.
+- The host shell is shared with the Studio project in `../SSMS`. Where that code lives is still open and must be settled in F01.2. That folder was not found on 22 December 2026.
 
-Read `docs/host-evidence.md` before touching anything host-related, and `docs/handoffs/` for what is done and what is next. The latest task record is `2026-12-22-F03.3.md`, and the next task is F03.4. Several records share that date, so do not rely on file order. Update this line with each handoff.
+Run the `/ssms-extension:develop` skill before any SSMS extension work, including installs and troubleshooting. Run `/ssms-extension:mockup` before drawing or changing a screen. Both belong to the project plugin in `.claude/skills/ssms-extension`, which relies on `docs/ssms-extension.md`, the sourced guide. `spikes/host-probe` is a test extension for F01.1 that builds but has not been loaded in SSMS.
+
+Read `docs/host-evidence.md` before touching anything host-related, and `docs/handoffs/` for what is done and what is next. The latest record is `2026-12-22-ssms-extension.md`, which covers the extension research, host probe and plugin. The latest finished task is F03.3, and the next task is F03.4. Several records share that date, so do not rely on file order. Update this line with each handoff.
 
 ## Commands
 

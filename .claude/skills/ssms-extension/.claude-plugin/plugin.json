@@ -1,0 +1,6 @@
+{
+  "name": "ssms-extension",
+  "version": "0.2.0",
+  "description": "Guides work on the Query Analyzer extension for SSMS 22: building, packaging, safe testing, known failures and screen mockups, based on the sourced evidence in this repository.",
+  "author": { "name": "Query Analyzer for SSMS" }
+}

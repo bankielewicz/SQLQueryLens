@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <!-- Raise Version for every installable build. The installer refuses a version that is already installed. -->
+    <Identity Id="QueryAnalyzer.HostProbe.7c0f4c1e-5d0b-4c3e-9a55-1f6b3f0f7d21" Version="0.1.0" Language="en-US" Publisher="Query Analyzer" />
+    <DisplayName>Query Analyzer Host Probe</DisplayName>
+    <Description>Tests that a Query Analyzer pane can install, dock and uninstall. It reads only the SQL you select and opens no connection.</Description>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Ssms" Version="[22.13,22.14)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName=".NET Framework" Version="[4.8,)" />
+  </Dependencies>
+  <Prerequisites>
+    <!-- SSMS 22.13 contains this component as version 18.13. -->
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[18.0,19.0)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%;PkgdefProjectOutputGroup|" />
+  </Assets>
+</PackageManifest>

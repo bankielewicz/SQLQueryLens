@@ -1,5 +1,7 @@
 # Working agreement for Query Analyzer
 
+@ADD.md
+
 ## Scope
 - Use the SSMS Project Workflow plugin for planning, implementation, review, verification and handoff. Keep dated records in `docs/handoffs/`. Preserve the archived inputs listed in `docs/SHA256SUMS.txt`.
 - Start with the requested ID in `backlog/items/`. Read its acceptance criteria, predecessor cards as needed, and the applicable sections of `docs/PRD.md`. The CSVs in `backlog/source/` are the maintained plan. The original 1.0 baseline is preserved in `docs/03-phase-1/`. Avoid editing either as a side effect of coding.

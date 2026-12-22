@@ -18,3 +18,5 @@ private/
 *.sqlplan
 !tests/fixtures/**/*.sqlplan
 !tests/fixtures/*.sqlplan
+/ADD.md
+/.claude/worktrees/
