@@ -32,8 +32,12 @@ $differences = Join-Path $StateFolder 'differences.txt'
 
 function Find-Probe {
     # Names of the places that hold the probe: a profile folder, or "all users".
-    $places = @(Get-ChildItem "$env:LOCALAPPDATA\Microsoft\SSMS" -Directory -Filter "$everyday*" |
-        ForEach-Object { [pscustomobject]@{ Name = $_.Name; Folder = Join-Path $_.FullName 'Extensions' } })
+    $profiles = "$env:LOCALAPPDATA\Microsoft\SSMS"
+    # An account that has never started SSMS has no such folder.
+    $places = @(if (Test-Path -LiteralPath $profiles) {
+        Get-ChildItem -LiteralPath $profiles -Directory -Filter "$everyday*" |
+            ForEach-Object { [pscustomobject]@{ Name = $_.Name; Folder = Join-Path $_.FullName 'Extensions' } }
+    })
     $places += [pscustomobject]@{ Name = 'all users'; Folder = Join-Path $ide 'Extensions' }
     foreach ($place in $places) {
         if ((Test-Path -LiteralPath $place.Folder) -and

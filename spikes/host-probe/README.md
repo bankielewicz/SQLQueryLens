@@ -39,7 +39,7 @@ Work through the checks below, close SSMS, then run:
 
 `Remove` uninstalls the probe and lists every difference outside the test profile, even if the removal failed. Explain each one in the record. If the probe landed outside the test profile, it removes nothing and shows the command that needs the owner's approval. [`Get-SsmsState.ps1`](Get-SsmsState.ps1) makes the lists. They cover the files and folders of all SSMS profiles of the Windows user, extensions for all users, the installer's record of SSMS, and the user's SSMS registry keys. They cover nothing else on the PC. They stay in `%LOCALAPPDATA%\QueryAnalyzerProbe`, because file names can be private.
 
-The script was tested on 22 December with a stand-in for SSMS and its installer, including failed, slow and misplaced installs. It has not run with the real ones, except with `-WhatIf`.
+[`tools/Test-InstallScript.ps1`](../../tools/Test-InstallScript.ps1) tests both scripts with a stand-in for SSMS and its installer, including failed, slow and misplaced installs. Run it after every change to them. With the real SSMS, only `Get-SsmsState.ps1` and the `-WhatIf` form of `Test-HostProbe.ps1` have run.
 
 | Check | Record |
 | --- | --- |
