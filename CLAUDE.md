@@ -21,7 +21,7 @@ Read `docs/host-evidence.md` before touching anything host-related, and `docs/ha
 
 ## Test first, then review
 
-Every code change follows the section of the same name in `AGENTS.md`: failing test, code, refactor, coverage, then a review by someone who did not write it. This applies even when the request does not mention tests. In Claude Code:
+Every code change follows the section of the same name in `AGENTS.md`: failing test, code, refactor, coverage, then a review by someone who did not write it. For a refactoring, a version update or a test of existing code, that section says what replaces the failing test. All of this applies even when the request does not mention tests. In Claude Code:
 
 - **Red:** a failing test prints `FAIL`, its name and the exception type. Show that line before you write the code. Python tools use `unittest`.
 - **Review:** start a fresh agent to review the full diff without changing it. Give it the task, the acceptance criteria and the review procedure, not your conclusions. The `/code-review` skill can add findings, but a review by the session that wrote the change is a self-review.
@@ -37,7 +37,7 @@ dotnet run --project tests/QueryAnalyzer.Core.Tests -c Release --no-build
 dotnet tool restore                          # once, for the coverage tool
 py -3 tools/check_coverage.py                # builds, runs the same tests, needs 90% branch coverage per project
 py -3 -m unittest discover -s tools          # tests of the checking tools, including check_vsix.py
-pwsh -NoProfile -File tools/Test-InstallScript.ps1   # tests Test-HostProbe.ps1 with stand-ins, about 35 s; close SSMS first
+pwsh -NoProfile -File tools/Test-InstallScript.ps1   # tests the host probe's scripts with stand-ins, about 45 s; ask the user to close SSMS first
 py -3 tools/check_format.py  # formatting of every project in src and tests, changes nothing
 py -3 tools/check_plan.py    # backlog consistency only, not product tests
 ```

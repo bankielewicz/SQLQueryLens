@@ -72,12 +72,14 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual([], found) if bounded else self.assertProblem("no upper limit", found)
 
     def test_only_the_test_profile(self):
-        self.assertProblem("AllUsers is on", self.problems(("<Installation>", '<Installation AllUsers="true">')))
+        for on in ("true", "1"):
+            self.assertProblem("AllUsers is on", self.problems(("<Installation>", f'<Installation AllUsers="{on}">')))
         self.assertEqual([], self.problems(("<Installation>", '<Installation AllUsers="false">')))
 
     def test_only_ssms(self):
         self.assertProblem("not SSMS", self.problems(("VisualStudio.Ssms", "VisualStudio.Community")))
         self.assertProblem("ProductArchitecture", self.problems((">amd64<", ">x64<")))
+        self.assertEqual([], self.problems((">amd64<", ">arm64<")))
         self.assertProblem("CoreEditor", self.problems(("Component.CoreEditor", "Component.Other")))
 
     def test_missing_parts(self):
@@ -91,10 +93,12 @@ class PackageTests(unittest.TestCase):
 
     def test_libraries_that_ssms_provides(self):
         for name in ("SqlWorkbench.Interfaces.dll", "SQLEditors.dll", "ConnectionDlg.dll", "Newtonsoft.Json.dll",
-                     "Microsoft.VisualStudio.Shell.15.0.dll", "Microsoft.Data.SqlClient.dll", "lib/Microsoft.SqlServer.Smo.dll"):
+                     "Microsoft.VisualStudio.Shell.15.0.dll", "Microsoft.Data.SqlClient.dll", "lib/Microsoft.SqlServer.Smo.dll",
+                     "Microsoft.Internal.VisualStudio.Interop.dll", "System.Data.SqlClient.dll", "EnvDTE80.dll", "SqlPackageBase.dll",
+                     "ObjectExplorer.dll", "SqlMgmt.dll"):
             with self.subTest(name):
                 self.assertProblem("SSMS provides", self.problems(add={name: b"x"}))
-        for name in ("ObjectExplorerNotes.dll", "worker/Microsoft.Data.SqlClient.dll"):
+        for name in ("ObjectExplorerNotes.dll", "worker/Microsoft.Data.SqlClient.dll", "Newtonsoft.Json.txt"):
             with self.subTest(name):
                 self.assertEqual([], self.problems(add={name: b"x"}))
 
@@ -128,12 +132,25 @@ class PackageTests(unittest.TestCase):
         (project / "a.cs").write_text("x", encoding="utf-8")
         self.assertProblem("older than a.cs", self.check(project))
 
+    def run_tool(self, *options):
+        return subprocess.run([sys.executable, str(TOOL), str(self.vsix), *options], capture_output=True, text=True)
+
     def test_the_exit_code(self):
-        def run():
-            return subprocess.run([sys.executable, str(TOOL), str(self.vsix)], capture_output=True, text=True)
-        self.assertEqual(1, run().returncode)
+        self.assertEqual(1, self.run_tool().returncode)
         self.problems()
-        self.assertEqual(0, run().returncode)
+        self.assertEqual(0, self.run_tool().returncode)
+
+    def test_the_project_option(self):
+        project = self.folder / "project"
+        project.mkdir()
+        (project / "a.cs").write_text("x", encoding="utf-8")
+        self.problems()
+        os.utime(self.vsix, (1, 1))
+        done = self.run_tool("--project", str(project))
+        self.assertEqual(1, done.returncode)
+        self.assertIn("older than a.cs", done.stderr)
+        # A wrong folder has no newer files either, so it must not pass.
+        self.assertEqual(2, self.run_tool("--project", str(project / "missing")).returncode)
 
 
 if __name__ == "__main__":

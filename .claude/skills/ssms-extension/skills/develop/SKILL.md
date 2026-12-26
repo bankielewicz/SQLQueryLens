@@ -32,16 +32,18 @@ These files hold the facts. This skill holds only the working order. If they dis
 2. If a fact is missing, look for it in Microsoft documentation, then in the code of a published SSMS 22 extension. Open the page or file itself. Do not rely on a search summary. Check a project's license before copying code.
 3. Compare the installed SSMS version with the version in the evidence. After an SSMS update, treat every host observation as untested.
 4. If the change adds or alters a screen, run `/ssms-extension:mockup` first.
-5. Edit the code. Raise the version in both the manifest and the project file if any earlier build was installed.
-6. Build with `dotnet build`, as shown in `spikes/host-probe/README.md`.
-7. Check the package. A successful build does not prove that a correct package exists:
+5. Write the test before the code, as "Test first, then review" in `AGENTS.md` requires. `tools/Test-InstallScript.ps1` tests the probe's install script, and `tools/test_check_vsix.py` tests the package check. For what only SSMS can show, write that check first, with its steps and expected result.
+6. Edit the code. Raise the version in both the manifest and the project file if any earlier build was installed.
+7. Build with `dotnet build`, as shown in `spikes/host-probe/README.md`.
+8. Check the package. A successful build does not prove that a correct package exists:
 
    ```sh
    py -3 "${CLAUDE_SKILL_DIR}/scripts/check_vsix.py" path/to/extension.vsix --project path/to/project/folder
    ```
 
-8. Run the Core and worker tests if the message format or worker changed.
-9. Dry-run the SSMS test with `Test-HostProbe.ps1 -Step Install -WhatIf`, then ask the user to approve the real one.
+9. Run every check listed under "Verification and handoff" in `AGENTS.md`.
+10. Get the separate review that `AGENTS.md` requires, before any SSMS test and before any commit.
+11. Dry-run the SSMS test with `Test-HostProbe.ps1 -Step Install -WhatIf`, then ask the user to approve the real one. If the test leads to a change, start again at step 5.
 
 ## When something fails
 

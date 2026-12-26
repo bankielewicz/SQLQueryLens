@@ -1,7 +1,7 @@
-#Requires -Version 7
+#Requires -Version 7.5
 <#
 .SYNOPSIS
-Tests spikes/host-probe/Test-HostProbe.ps1 against stand-ins for SSMS and its installer. Installs nothing.
+Tests the scripts in spikes/host-probe against stand-ins for SSMS and its installer. Installs nothing.
 .DESCRIPTION
 Run from anywhere: pwsh -NoProfile -File tools/Test-InstallScript.ps1
 It builds two small programs in a new temporary folder and points the script at them. It needs no SSMS, but SSMS must be closed.
@@ -17,7 +17,8 @@ class StandIn {
     string path = Process.GetCurrentProcess().MainModule.FileName, me = Path.GetFileNameWithoutExtension(path).ToLower();
     string root = Environment.GetEnvironmentVariable("FAKE_ROOT"), mode = Environment.GetEnvironmentVariable("FAKE_MODE");
     if (me == "vswhere") {
-      Console.WriteLine("[{\"installationPath\":\"" + Path.Combine(root, "ssms app").Replace("\\", "\\\\") + "\",\"installationVersion\":\"22.13.1.0\",\"instanceId\":\"abc123\",\"isComplete\":true}]");
+      string one = "{\"installationPath\":\"" + Path.Combine(root, "ssms app").Replace("\\", "\\\\") + "\",\"installationVersion\":\"22.13.1.0\",\"instanceId\":\"abc123\",\"isComplete\":" + (mode == "incomplete" ? "false}" : "true}");
+      Console.WriteLine("[" + (mode == "none" ? "" : mode == "two" ? one + "," + one : one) + "]");
       return 0;
     }
     if (a.Contains("/stay")) { Thread.Sleep(20000); return 0; }
@@ -40,17 +41,18 @@ class StandIn {
       return 0;
     }
     if (mode == "handover") Thread.Sleep(2500);
-    string where = Path.Combine(mode != "everyday" && a.Contains("/rootSuffix:Exp") ? test : everyday, "Extensions\\x1");
+    string where = mode == "allusers" ? Path.Combine(root, "ssms app\\Common7\\IDE\\Extensions\\x1")
+      : Path.Combine(mode != "everyday" && a.Contains("/rootSuffix:Exp") ? test : everyday, "Extensions\\x1");
     if (a.Any(x => x.StartsWith("/uninstall"))) {
       if (!Directory.Exists(where)) return 2003;
       if (mode != "stays" && mode != "late") Directory.Delete(where, true);
       if (mode == "touch") File.WriteAllText(Path.Combine(everyday, "settings.json"), "changed");
-      return 0;
+      return mode == "badcode" ? 1001 : 0;
     }
     if (mode == "nothing") return 0;
     Directory.CreateDirectory(where);
     File.WriteAllText(Path.Combine(where, "extension.vsixmanifest"), "<Identity Id=\"" + Environment.GetEnvironmentVariable("FAKE_ID") + "\"/>");
-    return 0;
+    return mode == "badcode" ? 1001 : 0;
   }
 }
 '@
@@ -67,16 +69,24 @@ function Reset-Sandbox {
     $script:count++
     $script:box = Join-Path $root "box$script:count"
     $ide = "$script:box\ssms app\Common7\IDE"
+    $setup = "$script:box\pd\Microsoft\VisualStudio\Packages\_Instances\abc123"
+    $other = "$script:box\local\Microsoft\SSMS\22.0_abc123\Extensions\other"
     foreach ($folder in "$script:box\pf\Microsoft Visual Studio\Installer", "$ide\Extensions", "$script:box\roaming\Microsoft\SSMS",
-        "$script:box\pd", "$script:box\local\Microsoft\SSMS\22.0_abc123\Extensions") { New-Item -ItemType Directory -Force $folder | Out-Null }
+        $setup, $other) { New-Item -ItemType Directory -Force $folder | Out-Null }
     Copy-Item "$root\console.exe" "$script:box\pf\Microsoft Visual Studio\Installer\vswhere.exe"
     foreach ($name in 'Ssms', 'VSIXInstaller') { Copy-Item "$root\window.exe" "$ide\$name.exe" }
-    Set-Content "$script:box\local\Microsoft\SSMS\22.0_abc123\settings.json" 'original'
+    foreach ($file in "$script:box\local\Microsoft\SSMS\22.0_abc123\settings.json", "$script:box\roaming\Microsoft\SSMS\recent.dat",
+        "$ide\Extensions\built-in.txt", "$setup\state.json") { Set-Content $file 'original' }
+    (Get-Item "$script:box\roaming\Microsoft\SSMS\recent.dat").Attributes = 'Hidden'
+    # Another extension, which must not be taken for the probe.
+    Set-Content "$other\extension.vsixmanifest" '<Identity Id="Other"/>'
 }
 
-function Invoke-Step([string]$Mode, [string]$Step, [switch]$WhatIf, [string]$File = "$root\probe\Test-HostProbe.ps1") {
+function Invoke-Step([string]$Mode, [string]$Step, [switch]$WhatIf, [string]$File = "$root\probe\Test-HostProbe.ps1", [string]$OutFile) {
     $values = $script:box, $Mode, $id, "$script:box\local", "$script:box\roaming", "$script:box\pd", "$script:box\pf"
     for ($i = 0; $i -lt $names.Count; $i++) { [Environment]::SetEnvironmentVariable($names[$i], $values[$i]) }
+    # The state script takes a file instead of a step.
+    $name, $value = if ($OutFile) { 'OutFile', $OutFile } else { 'Step', $Step }
     if ($WhatIf) {
         # Only a separate PowerShell shows the text of -WhatIf.
         $text = & pwsh -NoProfile -NonInteractive -File $File -Step $Step -WhatIf 2>&1 | Out-String
@@ -86,7 +96,7 @@ function Invoke-Step([string]$Mode, [string]$Step, [switch]$WhatIf, [string]$Fil
         # A clean session in this process, because starting PowerShell for every step takes much longer.
         $session = [powershell]::Create()
         $failed = $false
-        try { $output = @($session.AddCommand($File).AddParameter('Step', $Step).Invoke()) }
+        try { $output = @($session.AddCommand($File).AddParameter($name, $value).Invoke()) }
         catch { $output = @($_.Exception.GetBaseException().Message); $failed = $true }
         $text = @($session.Streams.Information) + @($session.Streams.Warning) + $output | Out-String
         $session.Dispose()
@@ -113,9 +123,9 @@ try {
     Copy-Item "$probe\*.ps1", "$probe\source.extension.vsixmanifest" "$root\probe"
     Set-Content "$root\probe\bin\Release\net48\QueryAnalyzer.HostProbe.vsix" 'stand-in'
     # The state list also reads the SSMS registry key. Point the copy at one that does not exist.
-    $text = Get-Content -Raw "$root\probe\Get-SsmsState.ps1"
-    $other = $text.Replace('HKCU:\Software\Microsoft\SSMS', 'HKCU:\Software\QueryAnalyzerStandIn')
-    if ($other -eq $text) { throw 'The registry key was not found in the state script, so this test needs an update.' }
+    $state = Get-Content -Raw "$root\probe\Get-SsmsState.ps1"
+    $other = $state.Replace('HKCU:\Software\Microsoft\SSMS', 'HKCU:\Software\QueryAnalyzerStandIn')
+    if ($other -eq $state) { throw 'The registry key was not found in the state script, so this test needs an update.' }
     Set-Content "$root\probe\Get-SsmsState.ps1" $other
     $id = ([xml](Get-Content -Raw "$root\probe\source.extension.vsixmanifest")).PackageManifest.Metadata.Identity.Id
     Set-Content "$root\StandIn.cs" $source
@@ -132,19 +142,38 @@ try {
     Write-Result 'WhatIf runs and writes nothing' (-not (Get-Call) -and -not (Test-Path "$script:box\local\QueryAnalyzerProbe"))
     Assert-Step 'open before install is refused' (Invoke-Step ok Open) $false 'Expected the probe only'
     Assert-Step 'install' (Invoke-Step ok Install) $true 'Installed in 22\.0_abc123Exp only'
+    Write-Result 'install refreshes the extension list' ("$(Get-Call | Select-Object -Last 1)" -match '^ssms .*/UpdateConfiguration')
     Assert-Step 'install twice is refused' (Invoke-Step ok Install) $false 'already installed'
+    $earlier = @(Get-Call).Count
+    Assert-Step 'WhatIf describes the opening' (Invoke-Step ok Open -WhatIf) $true 'What if.*/log'
+    Assert-Step 'WhatIf describes the removal' (Invoke-Step ok Remove -WhatIf) $true 'What if.*/uninstall'
+    Write-Result 'WhatIf opens and removes nothing' (@(Get-Call).Count -eq $earlier)
     Assert-Step 'open' (Invoke-Step ok Open) $true 'Skip sign-in'
     $limit = [DateTime]::UtcNow.AddSeconds(15)
     while (("$(Get-Call | Select-Object -Last 1)" -notmatch '/log' -or (Get-StandIn)) -and [DateTime]::UtcNow -lt $limit) { Start-Sleep -Milliseconds 200 }
-    Write-Result 'open refreshes the extension list first' (((Get-Call | Select-Object -Last 2) -join ' ') -match '/UpdateConfiguration.*/log')
+    Write-Result 'open refreshes the extension list first' (((Get-Call | Select-Object -Skip $earlier) -join ' ') -match '/UpdateConfiguration.*/log')
     Assert-Step 'remove leaves nothing behind' (Invoke-Step ok Remove) $true ' 0 are outside'
     $strays = @(Get-Call | Where-Object { $_ -notmatch '/rootSuffix:Exp|/RootSuffix \| Exp' })
     Write-Result 'every command names the test profile' (@(Get-Call).Count -ge 5 -and -not $strays) "$strays"
+    $strays = @(Get-Call | Where-Object { $_ -match '^vsixinstaller' -and $_ -notmatch '/instanceIds:abc123' })
+    Write-Result 'every installer command names the SSMS installation' (-not $strays) "$strays"
+
+    Reset-Sandbox
+    Assert-Step 'a missing SSMS is reported' (Invoke-Step none Install) $false 'found 0'
+    # Remove, because the state script would stop Install as well.
+    Assert-Step 'two SSMS installations are refused' (Invoke-Step two Remove) $false 'found 2'
+    Assert-Step 'an incomplete SSMS installation is refused' (Invoke-Step incomplete Install) $false 'not complete'
+    Write-Result 'nothing runs without one complete SSMS' (-not (Get-Call))
 
     Reset-Sandbox
     $open = Start-Process "$script:box\ssms app\Common7\IDE\Ssms.exe" '/stay' -PassThru
     Assert-Step 'install is refused while SSMS is open' (Invoke-Step ok Install) $false 'Close SSMS and its extension installer first'
+    Assert-Step 'the state list is refused while SSMS is open' (Invoke-Step ok -File "$root\probe\Get-SsmsState.ps1" -OutFile "$script:box\state.txt") $false 'Close SSMS first'
     Write-Result 'nothing runs while SSMS is open' (-not (Get-Call))
+    Stop-Process -InputObject $open -Force
+    $open.WaitForExit(5000) | Out-Null
+    $open = Start-Process "$script:box\ssms app\Common7\IDE\VSIXInstaller.exe" '/stay' -PassThru
+    Assert-Step 'install is refused while the installer is open' (Invoke-Step ok Install) $false 'Close SSMS and its extension installer first'
     Stop-Process -InputObject $open -Force
     $open.WaitForExit(5000) | Out-Null
 
@@ -165,17 +194,37 @@ try {
     Assert-Step 'compare after removing it by hand' (Invoke-Step ok Remove) $true ' 0 are outside'
 
     Reset-Sandbox
+    Assert-Step 'an install for all users is reported' (Invoke-Step allusers Install) $false 'outside the test profile, in: all users'
+    Assert-Step 'remove shows the administrator command for all users' (Invoke-Step ok Remove) $false 'Nothing was removed.*/uninstall:QueryAnalyzer\S* /admin'
+
+    Reset-Sandbox
+    Assert-Step 'an exit code is reported although the files are there' (Invoke-Step badcode Install) $false 'not installed\. Installer exit code 1001'
+    Assert-Step 'an exit code is reported although the files are gone' (Invoke-Step badcode Remove) $false 'not removed\. Installer exit code 1001'
+
+    Reset-Sandbox
+    Remove-Item -Recurse "$script:box\local\Microsoft"
+    Assert-Step 'an account without SSMS profiles works' (Invoke-Step ok Install) $true 'Installed in'
+    Assert-Step 'its new profile folder is reported' (Invoke-Step ok Remove) $true ' 1 are outside.*<= local missing'
+
+    Reset-Sandbox
     Assert-Step 'a failed install can leave a folder' (Invoke-Step failleft Install) $false 'not installed'
     Assert-Step 'a second try keeps the first list' (Invoke-Step ok Install) $true 'Keeping the starting state'
     Assert-Step 'the leftover folder is reported' (Invoke-Step ok Remove) $true ' 1 are outside.*leftover folder'
 
     Reset-Sandbox
-    $lock = [IO.File]::Open("$script:box\local\Microsoft\SSMS\22.0_abc123\settings.json", 'Open', 'Read', 'None')
+    $everyday = "$script:box\local\Microsoft\SSMS\22.0_abc123"
+    New-Item -ItemType Directory "$everyday\closed" | Out-Null
+    $held = @()
     try {
+        # Held open, so no other program can read them. A denied permission would not stop an administrator who starts this
+        # from Git Bash, as GitHub does. The last option is what Windows needs to open a folder.
+        $held += [IO.File]::OpenHandle("$everyday\settings.json", 'Open', 'Read', 'None')
+        $held += [IO.File]::OpenHandle("$everyday\closed", 'Open', 'Read', 'None', [IO.FileOptions]0x02000000)
         $null = Invoke-Step ok Install
-        Assert-Step 'an unreadable file is reported' (Invoke-Step ok Remove) $true 'could not be read'
+        # Both lists name the file and the folder.
+        Assert-Step 'an unreadable file and folder are reported' (Invoke-Step ok Remove) $true '4 entries could not be read'
     }
-    finally { $lock.Dispose() }
+    finally { $held | ForEach-Object Dispose }
 
     Reset-Sandbox
     Assert-Step 'an installer that hands over is waited for' (Invoke-Step handover Install) $true 'Installed in'
@@ -185,7 +234,36 @@ try {
     $null = Invoke-Step ok Install
     Assert-Step 'a removal that leaves files is reported' (Invoke-Step stays Remove) $false 'was not removed'
     Assert-Step 'a change in the everyday profile is reported' (Invoke-Step touch Remove) $true 'are outside.*settings\.json'
+    $kept = @(Get-Content "$script:box\local\QueryAnalyzerProbe\differences.txt" -ErrorAction SilentlyContinue)
+    Write-Result 'the differences are kept in a file' ([bool]($kept -match 'settings\.json'))
     Assert-Step 'remove twice is refused' (Invoke-Step ok Remove) $false 'nothing can be compared'
+
+    Reset-Sandbox
+    $null = Invoke-Step ok Install
+    $places = [ordered]@{ 'local\22.0_abc123\settings.json' = "$script:box\local\Microsoft\SSMS\22.0_abc123\settings.json"
+        'roaming\recent.dat' = "$script:box\roaming\Microsoft\SSMS\recent.dat"
+        'shared\built-in.txt' = "$script:box\ssms app\Common7\IDE\Extensions\built-in.txt"
+        'setup\state.json' = "$script:box\pd\Microsoft\VisualStudio\Packages\_Instances\abc123\state.json" }
+    foreach ($file in $places.Values) {
+        # The same size, so only the hash or the date shows the change.
+        $date = (Get-Item $file -Force).LastWriteTimeUtc.AddMinutes(1)
+        Set-Content $file 'ORIGINAL' -Force
+        (Get-Item $file -Force).LastWriteTimeUtc = $date
+    }
+    $changed = Invoke-Step ok Remove
+    foreach ($place in $places.Keys) { Assert-Step "a change in $place is reported" $changed $true "are outside.*$([regex]::Escape($place))" }
+
+    Reset-Sandbox
+    # Only this case reads the registry: a key with subkeys that every Windows account has. The test never writes to it.
+    Set-Content "$root\probe\Registry.ps1" $state.Replace('HKCU:\Software\Microsoft\SSMS', 'HKCU:\Control Panel')
+    Assert-Step 'a state list is written' (Invoke-Step ok -File "$root\probe\Registry.ps1" -OutFile "$script:box\state.txt") $true 'lines written'
+    $keys = @((Get-Content "$script:box\state.txt") -match '^registry\\')
+    Write-Result 'it includes the registry with its subkeys' ([bool]($keys -match '\\Desktop \d+ [0-9A-F]{64}$'))
+    # The name and the data of every value count, so one key must have exactly this hash.
+    $key = Get-Item 'HKCU:\Control Panel\Mouse'
+    $values = $key.GetValueNames() | Sort-Object | ForEach-Object { "$_=$($key.GetValue($_) -join ',')" }
+    $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($values -join "`n")))
+    Write-Result 'the values of a registry key count' ([bool]($keys -match "\\Mouse $($key.ValueCount) $hash$"))
 
     Reset-Sandbox
     $null = Invoke-Step ok Install

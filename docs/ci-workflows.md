@@ -8,7 +8,7 @@ The repository is public, so [standard GitHub-hosted runners are free](https://d
 
 | Workflow | Runs on | What it does |
 | --- | --- | --- |
-| **1. CI**, [`ci.yml`](../.github/workflows/ci.yml) | Every pull request and every change on `main` | Builds without warnings, runs all tests, requires at least 90% branch coverage in each project in `src`, and checks formatting and the backlog. It also tests the extension's install script and package check, with stand-ins instead of SSMS |
+| **1. CI**, [`ci.yml`](../.github/workflows/ci.yml) | Every pull request and every change on `main` | Builds without warnings, runs the Core and worker tests, requires at least 90% branch coverage in each project in `src`, and checks formatting and the backlog. It stops if `tests` has a project that it does not run. It also tests its own checks, the extension's package check and the install script, with stand-ins instead of SSMS |
 
 Its [first run on GitHub](https://github.com/bankielewicz/SQLQueryLens/actions/runs/51170641951) passed on 22 December 2026, in under two minutes.
 
@@ -42,15 +42,18 @@ Its [first run on GitHub](https://github.com/bankielewicz/SQLQueryLens/actions/r
 - The floor is **90% of branches in each project in `src`**, not an average. It is one constant in [`tools/check_coverage.py`](../tools/check_coverage.py), and only the project owner lowers it.
 - On 22 December, with .NET SDK 10.0.405 as in the workflow, Core had 93.9% (169 of 180) and the worker 92.9% (65 of 70). The newest installed SDK, 11.0.101, counts slightly different branches: 167 of 178 and 67 of 72.
 - **An ordinary coverage run leaves the worker out without saying so.** The tests start it with [.NET diagnostics off](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling), which also turns off the profiler that coverage normally uses. The check measures the files another way, and fails if a project in `src` is missing from the report.
+- **Attributes and folder names exempt nothing.** Without settings, the coverage tool leaves out code with `ExcludeFromCodeCoverage` and two debugger attributes, and code in folders with certain names, such as `ExternalApis`. It does not say so. The check turns this off, and a test proves it with the real tool. Only the owner exempts code, with an entry in `SETTINGS` in the same file.
+- **What the check cannot see.** Untested code without a branch does not count against the floor. Neither does code after `#line hidden`, or code that only a second target framework compiles, because the tests run one build. A pull request can also change the check or the workflow itself, so look at both in the review.
 - The extension will need its own answer. It is a .NET Framework library that runs inside SSMS, so the check will fail for it until the owner decides how to measure it.
 - Coverage shows which code ran, not whether a test checked the result.
 
 ## Settings that make the checks count
 
-A workflow only reports. Settings on `main` make it block a merge. Since 22 December the ruleset **Default** requires a pull request, with no approvals, and blocks deletion and force pushes. It also requires the check **Build, test and coverage**, so a pull request cannot be merged until that passes.
+A workflow only reports. Settings on `main` make it block a merge. Since 22 December the ruleset **Default** requires a pull request, with no approvals, and blocks deletion and force pushes. It also requires the check **Build, test and coverage**, so a pull request cannot be merged until that passes. Since 25 December a pull request must also be up to date with `main`.
 
 1. Keep the job's name in `ci.yml` and the name in the ruleset the same. If only one changes, every pull request waits for a check that never reports.
 2. Keep the number of approvals at zero while one account does everything. GitHub does not let [authors approve their own pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/approving-a-pull-request-with-required-reviews), so nothing could be merged.
-3. Do not require a workflow that skips some changes by path. A skipped one [stays pending and blocks the merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks).
+3. Keep **Require branches to be up to date before merging** on. Without it, two pull requests can each pass and still break `main` together, for example when one renames a member and the other uses its old name. The cost is another run whenever `main` has moved: update the branch, then wait for the check.
+4. Do not require a workflow that skips some changes by path. A skipped one [stays pending and blocks the merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks).
 
 Rules for every workflow: read-only permissions unless a job needs more, actions pinned to a full commit, a time limit, and no `pull_request_target` with code from the pull request.

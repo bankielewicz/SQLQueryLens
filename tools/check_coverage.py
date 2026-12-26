@@ -14,6 +14,12 @@ from pathlib import Path
 
 FLOOR = 90  # Percent of branches, for each project in src. Only the project owner lowers it.
 TEST_PROJECT = "tests/QueryAnalyzer.Core.Tests"
+# By default the coverage tool leaves out code with some attributes, such as ExcludeFromCodeCoverage, and code in folders with some
+# names, such as ExternalApis. It does not say so, which would exempt code from the floor without anyone deciding it.
+SETTINGS = """<Configuration><CodeCoverage>
+<Attributes mergeDefaults="False"><Exclude /></Attributes>
+<Sources mergeDefaults="False"><Exclude /></Sources>
+</CodeCoverage></Configuration>"""
 
 
 class Failed(Exception):
@@ -29,7 +35,7 @@ def projects_in(root, folder):
 def ask(root, project, name, run):
     """The value of a project property. A project can change its assembly name and its output folder."""
     answer = run(["dotnet", "msbuild", str(project), "-nologo", "-p:Configuration=Release", f"-getProperty:{name}"],
-                 cwd=root, capture_output=True, text=True)
+                 cwd=root, capture_output=True, encoding="utf-8")
     value = answer.stdout.strip()
     if answer.returncode or not value:
         raise Failed(f"MSBuild did not give the {name} of {project}.")
@@ -84,6 +90,10 @@ def check(names, report):
 
 def measure(root, report, run):
     """Build, run the tests and write the report. Returns the assembly name of each project in src."""
+    # Only one test program runs, so any other project would look tested without ever running.
+    others = [str(path.relative_to(root)) for path in projects_in(root, "tests") if path.parent != root / TEST_PROJECT]
+    if others:
+        raise Failed(f"These projects in tests are not run: {', '.join(others)}")
     # A build that skips unchanged code does not repeat its warnings, so compile everything again.
     if run(["dotnet", "build", TEST_PROJECT, "-c", "Release", "-warnaserror", "--no-incremental", "--nologo"], cwd=root).returncode:
         raise Failed("The build failed.")
@@ -96,14 +106,18 @@ def measure(root, report, run):
     tests = root / ask(root, TEST_PROJECT, "TargetPath", run)
     if not tests.is_file():
         raise Failed(f"The TargetPath of {TEST_PROJECT} does not exist: {tests}")
-    with tempfile.TemporaryDirectory() as folder:
+    # A program that outlives the tests still holds its files. They stay in the temporary folder then, and the result counts.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         # The tool changes the files that it measures, so give it a copy.
         copy = Path(folder).resolve() / "tests"
         shutil.copytree(tests.parent, copy)
+        # The tool ignores a settings file that does not exist, so write it here instead of trusting a path.
+        settings = copy.with_name("settings.xml")
+        settings.write_text(SETTINGS, encoding="utf-8")
         # The worker runs with .NET diagnostics off, which also blocks the usual way to measure. Naming the files works.
         files = [part for name in names for part in ("--include-files", str(copy / f"{name}.dll"))]
-        code = run(["dotnet", "tool", "run", "dotnet-coverage", "collect", "--nologo", "--output-format", "cobertura",
-                    "--output", str(report), *files, "dotnet", str(copy / tests.name)], cwd=root).returncode
+        code = run(["dotnet", "tool", "run", "dotnet-coverage", "collect", "--nologo", "--settings", str(settings),
+                    "--output-format", "cobertura", "--output", str(report), *files, "dotnet", str(copy / tests.name)], cwd=root).returncode
     if code:
         raise Failed(f"The tests failed, or the coverage tool did (exit code {code}).")
     return names
